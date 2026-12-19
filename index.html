@@ -47,7 +47,7 @@
       border-bottom: 2px solid var(--accent);
     }
     .action-bar .brand { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; }
-    .action-buttons { display: flex; gap: 10px; }
+    .action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
       padding: 7px 14px;
       border-radius: 6px;
@@ -226,7 +226,7 @@
     }
     .item-bullets li { margin-bottom: 4px; }
 
-    /* Two-column cards (Projects / Publications) */
+    /* Two-column cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -254,8 +254,8 @@
       color: var(--muted);
     }
 
-    /* Skill Tags */
-    .skill-group { margin-bottom: 12px; }
+    /* Skill Tags & Language Bars */
+    .skill-group { margin-bottom: 14px; }
     .skill-group:last-child { margin-bottom: 0; }
     .skill-label {
       font-size: 0.82rem;
@@ -274,16 +274,48 @@
       border-radius: 5px;
       font-weight: 500;
     }
+    .lang-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .lang-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+    .lang-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .bar-bg {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
 
-    /* Publication List */
+    /* Publication & Achievement Lists */
     .pub-item {
-      margin-bottom: 12px;
-      padding: 12px 14px;
+      margin-bottom: 11px;
+      padding: 11px 14px;
       border-left: 3px solid var(--primary);
       background: #f8fafc;
       border-radius: 0 6px 6px 0;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
+    .pub-item:last-child { margin-bottom: 0; }
     .pub-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -295,6 +327,37 @@
       margin-left: 6px;
       vertical-align: middle;
     }
+    .pub-badge.gold {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    /* References & Declaration */
+    .ref-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fcfdff;
+      font-size: 0.88rem;
+    }
+    .ref-card strong { color: var(--primary); font-size: 0.95rem; }
+    .ref-card a { color: var(--primary-light); text-decoration: none; }
+    .declaration {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .decl-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
 
     /* Mobile Responsive */
     @media (max-width: 720px) {
@@ -304,7 +367,7 @@
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .kpi-card:nth-child(2) { border-right: none; }
       .kpi-card:nth-child(1), .kpi-card:nth-child(2) { border-bottom: 1px solid var(--border); }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .lang-row { grid-template-columns: 1fr; }
       .action-bar .brand { display: none; }
       .action-bar { justify-content: center; }
     }
@@ -328,13 +391,13 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .kpi-strip, .item-date, .pub-badge, .tag {
+      .kpi-strip, .item-date, .pub-badge, .tag, .bar-fill, .lang-box {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       .cv-body { padding: 22px 26px; }
-      section { margin-bottom: 18px; }
-      .card, .timeline-item, .pub-item { page-break-inside: avoid; }
+      section { margin-bottom: 16px; }
+      .card, .timeline-item, .pub-item, .ref-card { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -345,6 +408,7 @@
     <div class="brand">SHIVAM S. DINGANE • ACADEMIC CV</div>
     <div class="action-buttons">
       <a class="btn btn-outline" href="https://engineeringscoops.in" target="_blank">Engineering Scoops ↗</a>
+      <a class="btn btn-outline" href="https://notes.engineeringscoops.in" target="_blank">Students Corner ↗</a>
       <button class="btn btn-gold" onclick="window.print()">Download / Print PDF</button>
     </div>
   </div>
@@ -355,38 +419,47 @@
   <script>
     /* =====================================================================
        EDIT YOUR RESUME DETAILS HERE ANYTIME (PC or GitHub Mobile App)
-       Just change the text inside quotes, Commit, and your live CV updates!
        ===================================================================== */
     const CV_DATA = {
       name: "Shivam S. Dingane",
       designation: "Head of Department (Mechanical Engineering) & IQAC Head",
-      affiliation: "Smt. Premalatai Chavan Polytechnic, Karad | Ph.D. Scholar, Shivaji University, Kolhapur",
-      location: "Atake, Karad, Maharashtra, India",
-      email: "your-email@example.com",       // <-- Update your email
-      phone: "+91-XXXXXXXXXX",               // <-- Update your phone
+      affiliation: "M.Tech (Design Engineering), B.E. (Mechanical) | Ph.D. Scholar, Shivaji University, Kolhapur",
+      location: "A/P Atake, Karad, Maharashtra, India",
+      email: "shivamdingane@gmail.com",
+      phone: "+91 8329471518",
       website: "https://engineeringscoops.in",
       websiteLabel: "engineeringscoops.in",
-      linkedin: "https://linkedin.com/in/your-profile", // <-- Update LinkedIn URL
-      scholar: "https://scholar.google.com",            // <-- Update Google Scholar URL
+      linktree: "https://linktr.ee/shivamdingane",
+      orcid: "0009-0009-8892-4825",
 
       kpis: [
-        { value: "HOD & IQAC", label: "Academic Leadership" },
-        { value: "Ph.D. Scholar", label: "Shivaji University" },
-        { value: "M.Tech", label: "Design Engineering" },
-        { value: "Founder", label: "Engineering Scoops" }
+        { value: "HOD & IQAC", label: "Smt. Premalatai Chavan Poly." },
+        { value: "8.31 CGPA", label: "M.Tech Design (RIT Islampur)" },
+        { value: "1 Patent", label: "Gov. of India Design Patent" },
+        { value: "1 Book + 3 Papers", label: "Publications & Conference" }
       ],
 
-      summary: "Mechanical Engineering educator, researcher, and academic software developer serving as Head of the Mechanical Engineering Department and IQAC Head at Smt. Premalatai Chavan Polytechnic, Karad. Pursuing a Ph.D. in Mechanical Engineering at Shivaji University, Kolhapur, with research interests spanning Physics-Informed Neural Networks (PINNs), bearing fault diagnosis, mechanical vibrations, and CAD/CAE impact simulation. Founder of Engineering Scoops, an MSME-registered educational technology platform automating Outcome-Based Education (OBE), result analytics, and academic administration for MSBTE polytechnic institutes.",
+      summary: "Dedicated Mechanical Engineering educator, researcher, and academic software developer serving as Head of the Mechanical Engineering Department and IQAC Head at Smt. Premalatai Chavan Polytechnic, Karad. Pursuing a Ph.D. in Mechanical Engineering at Shivaji University, Kolhapur, with research interests spanning Physics-Informed Neural Networks (PINNs), bearing fault diagnosis, finite element vibration analysis, and CAD/CAE impact simulation. Founder of Engineering Scoops (UDYAM-MH-30-0208114), an MSME-registered platform automating Outcome-Based Education (OBE), result analytics, and academic administration for MSBTE polytechnic institutes.",
 
       experience: [
         {
-          title: "Head of Department (Mechanical Engineering) & IQAC Head",
+          title: "Head of Department — Mechanical Engineering & IQAC Head",
           org: "Smt. Premalatai Chavan Polytechnic, Karad",
-          date: "Present",
+          date: "June 2022 – Present",
           bullets: [
-            "Lead departmental administration, academic planning, Outcome-Based Education (OBE) implementation, and Internal Quality Assurance Cell (IQAC) accreditation workflows.",
+            "Lead departmental administration, academic planning, Outcome-Based Education (OBE) implementation, and IQAC quality workflows.",
             "Teach core diploma mechanical engineering courses including Theory of Machines (TOM), Design of Machine Elements (DME), Strength of Materials (SOM), and Engineering Graphics & Mechanics (EGM).",
-            "Founded and coordinate the PCPK Chess Club with institutional approval to promote analytical thinking and FIDE-rated competitive chess among students."
+            "Conducted a One-Week Faculty Development Training Programme on Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques (January 2024).",
+            "Founded and coordinate the PCPK Chess Club with institutional approval to promote analytical thinking and competitive chess."
+          ]
+        },
+        {
+          title: "Exam Controller, Officer Incharge & Vigilance Squad Roles",
+          org: "Maharashtra State Board of Technical Education (MSBTE), Mumbai & PCPK",
+          date: "2022 – 2024",
+          bullets: [
+            "Polytechnic Exam Controller & Exam Officer Incharge for MSBTE examinations (2023–2024).",
+            "External Vigilance Squad for MSBTE (2022–2023) and Internal Vigilance Squad at Smt. Premalatai Chavan Polytechnic, Karad (2022–2024)."
           ]
         },
         {
@@ -394,8 +467,8 @@
           org: "Engineering Scoops (UDYAM-MH-30-0208114)",
           date: "Active",
           bullets: [
-            "Designed, built, and self-hosted a full-stack academic SaaS suite (Academic Manager, The Attainment Engine, MSBTE Result Analysis, Teaching Planner, Scholarship Tracker, and Virtual Labs) deployed on Ubuntu VPS using Python, Streamlit, PostgreSQL, Nginx, and systemd.",
-            "Produce structured English, Hindi, and Marathi mechanical engineering video lectures on YouTube (Engineering Scoops & Engineering Scoops Marathi) for degree and MSBTE K-Scheme diploma students."
+            "Built and self-hosted academic SaaS tools (Teaching Planner, The Attainment Engine, Academic Manager, MSBTE Result Analysis, Scholarship Tracker, and Virtual Labs) on Ubuntu VPS.",
+            "Produce English, Hindi, and Marathi mechanical engineering video lectures on YouTube (Engineering Scoops & Engineering Scoops Marathi)."
           ]
         }
       ],
@@ -406,25 +479,67 @@
           org: "Shivaji University, Kolhapur",
           date: "2026 – Present",
           bullets: [
-            "Qualified Shivaji University Ph.D. Entrance Test (PET) in Mechanical Engineering (Oct 2026) with 62 marks.",
-            "Research focus: Physics-Informed Neural Networks (PINNs) for bearing fault diagnosis and Remaining Useful Life (RUL) prediction under transient loads using MATLAB, Python/PyTorch, and vibration data."
+            "Qualified Shivaji University Ph.D. Entrance Test (PET) in Mechanical Engineering (Oct 2026, 62 marks).",
+            "Focus: Physics-Informed Neural Networks (PINNs) for bearing fault diagnosis and Remaining Useful Life (RUL) prediction under transient loads."
           ]
         },
         {
-          title: "M.Tech in Design Engineering",
-          org: "Mechanical Engineering",
-          date: "Completed",
+          title: "M.Tech in Design Engineering (CGPA: 8.31 — First Class Distinction)",
+          org: "Rajarambapu Institute of Technology (RIT), Islampur",
+          date: "2024",
           bullets: []
         },
         {
-          title: "B.E. in Mechanical Engineering",
+          title: "B.E. in Mechanical Engineering (78.50% — First Class Distinction)",
           org: "Mechanical Engineering",
-          date: "Completed",
+          date: "2020",
+          bullets: []
+        },
+        {
+          title: "Diploma in Mechanical Engineering (71.65% — First Class)",
+          org: "Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil (KBP) Polytechnic, Satara",
+          date: "2016",
+          bullets: []
+        },
+        {
+          title: "SSC (74.80%)",
+          org: "Ideal English Medium School, Karad (Maharashtra State Board, Pune / Kolhapur Division)",
+          date: "2013",
           bullets: []
         }
       ],
 
+      patentsAndBooks: [
+        {
+          title: 'Design Patent: "A Safety Helmet According to Indian Perspective"',
+          venue: "Office of the Controller General of Patents, Designs & Trade Marks, Govt. of India — Journal No. 24/2020 (12/06/2020)",
+          status: "Published Patent",
+          gold: true
+        },
+        {
+          title: "Authored Book: Fluid Mechanics and Machinery",
+          venue: "Distributed on Amazon Kindle & Google Play Books",
+          status: "Published Book",
+          gold: true
+        }
+      ],
+
       publications: [
+        {
+          title: "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique",
+          venue: "International Conference on Advancements in Science, Technology and Management (ICASTM)",
+          status: "Conference (2024)"
+        },
+        {
+          title: "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects",
+          venue: "International Journal of Innovative Research in Technology (IJIRT)",
+          status: "Journal"
+        },
+        {
+          title: "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials",
+          venue: "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)",
+          status: "Journal"
+        },
         {
           title: "Review Manuscript on Bearing Remaining Useful Life (RUL) Prediction Frameworks",
           venue: "Sādhanā",
@@ -437,46 +552,84 @@
         }
       ],
 
+      awardsAndCerts: [
+        {
+          title: 'Best Project Award — "A Motorcycle Helmet According to Indian Perspective"',
+          meta: "Spectrum 2K20 • AGTI's DACOE, Karad",
+          desc: "Recognized for ergonomic, India-focused helmet design and engineering execution."
+        },
+        {
+          title: "Additional Certifications & Competencies",
+          meta: "Digital Marketing • Branding • Communication",
+          desc: "Certified and experienced in digital marketing, communication skills, budgeting, branding, color psychology, photography, and Google Docs."
+        }
+      ],
+
       projects: [
         {
-          title: "The Attainment Engine & Academic Manager",
+          title: "Teaching Planner, Attainment Engine, Academic Manager & Result Analysis",
           meta: "Python • Streamlit • PostgreSQL • ReportLab",
-          desc: "Automated CO/PO attainment analytics, MSBTE result analysis, and institutional reporting SaaS deployed for polytechnic departments."
+          desc: "Full-stack MSBTE academic automation and CO/PO attainment suite deployed for polytechnic departments."
         },
         {
           title: "Subclavicular Chest Protective Sports Guard",
           meta: "PTC Creo • ANSYS Explicit Dynamics",
-          desc: "Parametric 3D CAD design and finite element blunt-impact load distribution simulation for ergonomic sports protection."
+          desc: "Parametric 3D CAD modeling and finite element blunt-impact load distribution simulation."
         },
         {
           title: "Custom Lecture Whiteboard Desktop App",
           meta: "Python • PyInstaller",
-          desc: "Stylus-enabled teaching whiteboard with PDF annotation, geometric drawing tools, and live lecture workflow support."
+          desc: "Stylus-enabled teaching whiteboard with PDF annotation, geometric drawing tools, and live lecture support."
         },
         {
           title: "Virtual Labs (CNC & Material Science)",
           meta: "Desktop Apps • License Key Management",
-          desc: "Interactive educational lab applications designed for polytechnic engineering instruction with integrated billing and license control."
+          desc: "Interactive educational lab applications for polytechnic instruction with integrated billing and license control."
         }
       ],
 
       skills: [
         {
           label: "Courses Taught",
-          items: ["Theory of Machines (TOM)", "Design of Machine Elements (DME)", "Strength of Materials (SOM)", "Engineering Mechanics", "Engineering Graphics & Mechanics (EGM)"]
+          items: ["Theory of Machines (TOM)", "Design of Machine Elements (DME)", "Strength of Materials (SOM)", "Engineering Mechanics", "Engineering Graphics & Mechanics (EGM)", "Fluid Mechanics & Machinery"]
         },
         {
-          label: "CAD / CAE & Simulation",
-          items: ["PTC Creo (Parametric 3D)", "ANSYS Workbench", "Explicit Dynamics", "MATLAB", "PyTorch (PINNs)"]
+          label: "Software & CAE Tools",
+          items: ["AutoCAD", "ANSYS", "CATIA", "PTC Creo", "LaTeX / Overleaf", "MATLAB", "PyTorch", "Python & Streamlit", "MS Word", "MS Excel", "MS PowerPoint", "Photoshop", "Illustrator", "Google Workspace"]
         },
         {
-          label: "Software Development & Publishing",
-          items: ["Python", "Streamlit", "PostgreSQL", "SQLAlchemy", "Pandas & OpenPyXL", "ReportLab", "Ubuntu VPS / Nginx", "LaTeX / Overleaf / TikZ"]
+          label: "Interpersonal & Leadership Strengths",
+          items: ["Management", "Leadership", "Communication", "Teamwork", "OBE & IQAC Governance", "Exam Administration"]
         }
-      ]
+      ],
+
+      languages: [
+        { name: "English", level: 90 },
+        { name: "Hindi", level: 85 },
+        { name: "Marathi", level: 90 }
+      ],
+
+      references: [
+        {
+          name: "Dr. R. G. Desavale",
+          role: "Associate Professor, Mechanical Engineering Department, RIT, Rajaramnagar, Maharashtra",
+          email: "ramchandra.desavale@ritindia.edu"
+        },
+        {
+          name: "Dr. S. S. Gawade",
+          role: "Professor & PG Convenor, Mechanical Engineering Department, RIT, Rajaramnagar, Maharashtra",
+          email: "sanjaykumar.gawade@ritindia.edu"
+        }
+      ],
+
+      declaration: {
+        text: "I certify that the information provided in this CV is accurate and complete to the best of my knowledge. I authorize verification of the details provided and consent to background checks as necessary for employment consideration.",
+        date: "Updated: December 2026 (Original CV: 25 January 2026)",
+        signature: "Shivam S. Dingane"
+      }
     };
 
-    /* Render Engine (No need to edit below this line) */
+    /* Render Engine */
     const app = document.getElementById('app');
     app.innerHTML = `
       <header class="hero">
@@ -490,10 +643,10 @@
         <div class="contact-grid">
           <span>📍 ${CV_DATA.location}</span>
           <span>✉️ <a href="mailto:${CV_DATA.email}">${CV_DATA.email}</a></span>
-          <span>📞 ${CV_DATA.phone}</span>
+          <span>📞 <a href="tel:${CV_DATA.phone.replace(/\s+/g,'')}">${CV_DATA.phone}</a></span>
           <span>🌐 <a href="${CV_DATA.website}" target="_blank">${CV_DATA.websiteLabel}</a></span>
-          <span>🔗 <a href="${CV_DATA.linkedin}" target="_blank">LinkedIn</a></span>
-          <span>🎓 <a href="${CV_DATA.scholar}" target="_blank">Google Scholar</a></span>
+          <span>🔗 <a href="${CV_DATA.linktree}" target="_blank">Linktree</a></span>
+          <span>🆔 ORCID: <a href="https://orcid.org/${CV_DATA.orcid}" target="_blank">${CV_DATA.orcid}</a></span>
         </div>
       </header>
 
@@ -508,12 +661,12 @@
 
       <main class="cv-body">
         <section>
-          <h2 class="section-title">Executive Profile</h2>
+          <h2 class="section-title">Profile</h2>
           <p class="summary-text">${CV_DATA.summary}</p>
         </section>
 
         <section>
-          <h2 class="section-title">Academic Leadership & Experience</h2>
+          <h2 class="section-title">Experience & Academic Leadership</h2>
           ${CV_DATA.experience.map(item => `
             <div class="timeline-item">
               <div class="item-header">
@@ -543,13 +696,36 @@
         </section>
 
         <section>
-          <h2 class="section-title">Research & Publications</h2>
+          <h2 class="section-title">Design Patent & Authored Book</h2>
+          ${CV_DATA.patentsAndBooks.map(p => `
+            <div class="pub-item">
+              <strong>${p.title}</strong> — <em>${p.venue}</em>
+              <span class="pub-badge ${p.gold ? 'gold' : ''}">${p.status}</span>
+            </div>
+          `).join('')}
+        </section>
+
+        <section>
+          <h2 class="section-title">Research Publications & Conferences</h2>
           ${CV_DATA.publications.map(p => `
             <div class="pub-item">
               <strong>${p.title}</strong> — <em>${p.venue}</em>
               <span class="pub-badge">${p.status}</span>
             </div>
           `).join('')}
+        </section>
+
+        <section>
+          <h2 class="section-title">Awards & Certifications</h2>
+          <div class="grid-2">
+            ${CV_DATA.awardsAndCerts.map(a => `
+              <div class="card">
+                <h4>${a.title}</h4>
+                <div class="meta">${a.meta}</div>
+                <p>${a.desc}</p>
+              </div>
+            `).join('')}
+          </div>
         </section>
 
         <section>
@@ -566,7 +742,7 @@
         </section>
 
         <section>
-          <h2 class="section-title">Teaching Portfolio & Technical Expertise</h2>
+          <h2 class="section-title">Skills, Software & Languages</h2>
           ${CV_DATA.skills.map(g => `
             <div class="skill-group">
               <div class="skill-label">${g.label}</div>
@@ -575,6 +751,38 @@
               </div>
             </div>
           `).join('')}
+          <div class="skill-group" style="margin-top:16px;">
+            <div class="skill-label">Languages</div>
+            <div class="lang-row">
+              ${CV_DATA.languages.map(l => `
+                <div class="lang-box">
+                  <div class="lang-head"><span>${l.name}</span><span>${l.level}%</span></div>
+                  <div class="bar-bg"><div class="bar-fill" style="width:${l.level}%"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="section-title">References</h2>
+          <div class="grid-2">
+            ${CV_DATA.references.map(r => `
+              <div class="ref-card">
+                <strong>${r.name}</strong><br/>
+                <span style="color:var(--muted);">${r.role}</span><br/>
+                <a href="mailto:${r.email}">${r.email}</a>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="declaration">
+            <p>${CV_DATA.declaration.text}</p>
+            <div class="decl-footer">
+              <span>${CV_DATA.declaration.date}</span>
+              <span>Signature: ${CV_DATA.declaration.signature}</span>
+            </div>
+          </div>
         </section>
       </main>
     `;
