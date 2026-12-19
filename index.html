@@ -3,610 +3,488 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shivam S. Dingane | Academic & Engineering CV</title>
+  <title>Shivam Dingane | Curriculum Vitae</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f2942;        /* Deep Navy */
-      --primary-light: #1a3f63;
-      --accent: #c59b27;         /* Slate Gold */
-      --accent-soft: #f7f1de;
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --text: #1e293b;
+      --navy: #13294b;
+      --indigo: #1f4e78;
+      --teal: #0f766e;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --teal-soft: #ccfbf1;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --ink: #1e293b;
       --muted: #526071;
-      --border: #e2e8f0;
-      --radius: 12px;
-      --shadow: 0 8px 30px rgba(15, 41, 66, 0.08);
+      --line: #dbe3ec;
+      --shadow: 0 14px 40px rgba(19, 41, 75, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(15, 118, 110, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(217, 119, 6, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
     }
 
-    /* Top Action Bar (Hidden in Print) */
-    .action-bar {
+    /* Sticky Bar (Hidden in Print) */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(15, 41, 66, 0.95);
-      backdrop-filter: blur(8px);
+      z-index: 50;
+      background: rgba(19, 41, 75, 0.96);
+      backdrop-filter: blur(10px);
       color: #fff;
       padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2px solid var(--accent);
+      border-bottom: 3px solid var(--amber);
     }
-    .action-bar .brand { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; }
-    .action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+    .topbar-title { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.4px; }
+    .topbar-actions { display: flex; gap: 10px; }
     .btn {
       padding: 7px 14px;
-      border-radius: 6px;
+      border-radius: 7px;
       border: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.2s ease;
     }
-    .btn-gold { background: var(--accent); color: #0f2942; }
-    .btn-gold:hover { background: #d9ae32; transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
 
-    /* Main Container */
-    .cv-container {
-      max-width: 960px;
-      margin: 28px auto;
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
+    /* Sheet */
+    .sheet {
+      max-width: 1020px;
+      margin: 26px auto;
+      background: var(--card);
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
     }
 
-    /* Hero Header */
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    /* Header */
+    .header {
+      background: linear-gradient(125deg, var(--navy) 0%, var(--indigo) 62%, var(--teal) 100%);
       color: #fff;
-      padding: 40px 44px;
-      position: relative;
-      border-bottom: 4px solid var(--accent);
-    }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.3rem;
-      letter-spacing: 0.3px;
-      margin-bottom: 6px;
-    }
-    .hero .subtitle {
-      font-size: 1.05rem;
-      color: #e2e8f0;
-      font-weight: 500;
-    }
-    .hero .affiliation {
-      font-size: 0.92rem;
-      color: var(--accent);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-    .contact-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 22px;
-      margin-top: 22px;
-      font-size: 0.86rem;
-      color: #e2e8f0;
-    }
-    .contact-grid a {
-      color: #fff;
-      text-decoration: none;
-      border-bottom: 1px dotted rgba(255,255,255,0.4);
-    }
-    .contact-grid a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-    /* KPI Strip */
-    .kpi-strip {
+      padding: 36px 40px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
+      grid-template-columns: 132px 1fr;
+      gap: 28px;
+      align-items: center;
+      border-bottom: 4px solid var(--amber);
     }
-    .kpi-card {
-      padding: 16px 14px;
-      text-align: center;
-      border-right: 1px solid var(--border);
-    }
-    .kpi-card:last-child { border-right: none; }
-    .kpi-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .kpi-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Body Layout */
-    .cv-body {
-      padding: 36px 44px;
-    }
-    section {
-      margin-bottom: 30px;
-      page-break-inside: avoid;
-    }
-    section:last-child { margin-bottom: 0; }
-
-    .section-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.28rem;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 16px;
+    .avatar-wrap {
+      width: 132px;
+      height: 152px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      background: var(--navy);
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      color: var(--amber-soft);
     }
-    .section-title::before {
-      content: '';
-      width: 6px;
-      height: 20px;
-      background: var(--accent);
-      border-radius: 2px;
-      display: inline-block;
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
-
-    .summary-text {
-      font-size: 0.94rem;
-      color: var(--text);
-      text-align: justify;
-    }
-
-    /* Timeline Items */
-    .timeline-item {
-      position: relative;
-      padding-left: 18px;
-      margin-bottom: 18px;
-      border-left: 2px solid var(--accent);
-    }
-    .timeline-item:last-child { margin-bottom: 0; }
-    .item-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .item-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .item-date {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: var(--accent-soft);
-      padding: 2px 10px;
-      border-radius: 20px;
-    }
-    .item-org {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 500;
+    .header h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.25rem;
+      line-height: 1.15;
       margin-bottom: 6px;
     }
-    .item-bullets {
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .item-bullets li { margin-bottom: 4px; }
-
-    /* Two-column cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      background: #fcfdff;
-    }
-    .card h4 {
-      font-size: 0.95rem;
-      color: var(--primary);
+    .degree-line {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--amber-soft);
       margin-bottom: 4px;
     }
-    .card .meta {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
+    .phd-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(204, 251, 241, 0.18);
+      color: #ccfbf1;
+      border: 1px solid rgba(204, 251, 241, 0.45);
     }
-    .card p {
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 16px;
       font-size: 0.86rem;
-      color: var(--muted);
+    }
+    .contacts a { color: #fff; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.5); }
+
+    /* Two-column Editorial Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 295px 1fr;
+    }
+    .sidebar {
+      background: #f8fafc;
+      border-right: 1px solid var(--line);
+      padding: 28px 24px;
+    }
+    .main {
+      padding: 28px 34px;
     }
 
-    /* Skill Tags & Language Bars */
-    .skill-group { margin-bottom: 14px; }
-    .skill-group:last-child { margin-bottom: 0; }
-    .skill-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin-bottom: 6px;
+    .sec { margin-bottom: 24px; }
+    .sec:last-child { margin-bottom: 0; }
+
+    .sec-head {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--line);
     }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag {
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      background: #eef2f6;
-      color: var(--primary);
-      border-radius: 5px;
-      font-weight: 500;
+    .sec-head .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--amber);
+      flex-shrink: 0;
     }
-    .lang-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 6px;
+    .sidebar .sec-head .dot { background: var(--teal); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #e6eff8;
+      color: var(--navy);
     }
-    .lang-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: #f8fafc;
-    }
-    .lang-head {
+    .chip.teal { background: var(--teal-soft); color: var(--teal); }
+
+    .skill-meter { margin-bottom: 10px; }
+    .skill-meter-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 6px;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
-    .bar-bg {
+    .meter {
       height: 7px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
     }
-    .bar-fill {
+    .meter > span {
+      display: block;
       height: 100%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--indigo), var(--teal));
       border-radius: 999px;
     }
 
-    /* Publication & Achievement Lists */
-    .pub-item {
-      margin-bottom: 11px;
-      padding: 11px 14px;
-      border-left: 3px solid var(--primary);
-      background: #f8fafc;
-      border-radius: 0 6px 6px 0;
-      font-size: 0.89rem;
-    }
-    .pub-item:last-child { margin-bottom: 0; }
-    .pub-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--primary);
-      color: #fff;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    .pub-badge.gold {
-      background: var(--accent);
-      color: var(--primary);
-    }
+    .stars { color: var(--amber); font-size: 0.88rem; letter-spacing: 1px; }
+    .side-list { list-style: none; font-size: 0.83rem; color: var(--muted); }
+    .side-list li { margin-bottom: 6px; padding-left: 10px; border-left: 2px solid var(--amber); }
 
-    /* References & Declaration */
-    .ref-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      background: #fcfdff;
-      font-size: 0.88rem;
-    }
-    .ref-card strong { color: var(--primary); font-size: 0.95rem; }
-    .ref-card a { color: var(--primary-light); text-decoration: none; }
-    .declaration {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
+    .qr-box {
+      margin-top: 14px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      text-align: center;
+      font-size: 0.76rem;
       color: var(--muted);
     }
-    .decl-footer {
+    .qr-box img { width: 108px; height: 108px; object-fit: contain; margin-bottom: 6px; }
+
+    /* Main Content */
+    .profile-p { font-size: 0.92rem; color: var(--ink); text-align: justify; }
+
+    .entry {
+      position: relative;
+      padding-left: 16px;
+      border-left: 2.5px solid var(--indigo);
+      margin-bottom: 15px;
+    }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .entry-title { font-weight: 700; font-size: 0.96rem; color: var(--navy); }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .entry-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .entry ul { padding-left: 17px; font-size: 0.88rem; }
+    .entry li { margin-bottom: 3px; }
+
+    .ach-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 9px;
+      background: #fcfdfe;
+      font-size: 0.87rem;
+    }
+    .ach-card.patent { border-left-color: var(--amber); background: #fffdf7; }
+    .ach-title { font-weight: 700; color: var(--navy); }
+    .ach-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .ref-box {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      font-size: 0.85rem;
+    }
+    .ref-box strong { color: var(--navy); font-size: 0.92rem; }
+    .ref-box a { color: var(--indigo); text-decoration: none; }
+
+    .decl {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .decl-row {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
-      color: var(--primary);
-      font-weight: 600;
+      gap: 10px;
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--navy);
     }
 
-    /* Mobile Responsive */
-    @media (max-width: 720px) {
-      .hero { padding: 28px 22px; }
-      .hero h1 { font-size: 1.8rem; }
-      .cv-body { padding: 24px 20px; }
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-      .kpi-card:nth-child(2) { border-right: none; }
-      .kpi-card:nth-child(1), .kpi-card:nth-child(2) { border-bottom: 1px solid var(--border); }
-      .grid-2, .lang-row { grid-template-columns: 1fr; }
-      .action-bar .brand { display: none; }
-      .action-bar { justify-content: center; }
+    @media (max-width: 820px) {
+      .header { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 28px 20px; }
+      .contacts { justify-content: center; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+      .main { padding: 24px 20px; }
+      .ref-grid { grid-template-columns: 1fr; }
+      .topbar-title { display: none; }
     }
 
-    /* Crisp A4 Print / PDF Styling */
-    @page {
-      size: A4;
-      margin: 12mm 12mm 12mm 12mm;
-    }
+    @page { size: A4; margin: 10mm; }
     @media print {
       body { background: #fff; }
-      .action-bar { display: none !important; }
-      .cv-container {
-        margin: 0;
-        max-width: 100%;
-        box-shadow: none;
-        border-radius: 0;
-      }
-      .hero {
-        padding: 22px 26px;
+      .topbar { display: none !important; }
+      .sheet { margin: 0; border: none; box-shadow: none; border-radius: 0; max-width: 100%; }
+      .header, .badge, .chip, .meter > span, .ach-card, .sidebar {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .kpi-strip, .item-date, .pub-badge, .tag, .bar-fill, .lang-box {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .cv-body { padding: 22px 26px; }
-      section { margin-bottom: 16px; }
-      .card, .timeline-item, .pub-item, .ref-card { page-break-inside: avoid; }
+      .entry, .ach-card, .ref-box { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Sticky Bar (hidden automatically when printing/saving PDF) -->
-  <div class="action-bar">
-    <div class="brand">SHIVAM S. DINGANE • ACADEMIC CV</div>
-    <div class="action-buttons">
-      <a class="btn btn-outline" href="https://engineeringscoops.in" target="_blank">Engineering Scoops ↗</a>
-      <a class="btn btn-outline" href="https://notes.engineeringscoops.in" target="_blank">Students Corner ↗</a>
-      <button class="btn btn-gold" onclick="window.print()">Download / Print PDF</button>
+  <div class="topbar">
+    <div class="topbar-title">SHIVAM DINGANE • CURRICULUM VITAE</div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost" href="https://linktr.ee/shivamdingane" target="_blank">Linktree ↗</a>
+      <button class="btn btn-amber" onclick="window.print()">Download / Print PDF</button>
     </div>
   </div>
 
-  <!-- Resume Rendered Dynamically from CV_DATA -->
-  <div class="cv-container" id="app"></div>
+  <article class="sheet" id="cv-root"></article>
 
   <script>
-    /* =====================================================================
-       EDIT YOUR RESUME DETAILS HERE ANYTIME (PC or GitHub Mobile App)
-       ===================================================================== */
-    const CV_DATA = {
-      name: "Shivam S. Dingane",
-      designation: "Head of Department (Mechanical Engineering) & IQAC Head",
-      affiliation: "M.Tech (Design Engineering), B.E. (Mechanical) | Ph.D. Scholar, Shivaji University, Kolhapur",
-      location: "A/P Atake, Karad, Maharashtra, India",
+    const RESUME = {
+      photo: "photo.jpg", // Upload photo.jpg to the same repo folder as index.html
+      qrImage: "",        // Optional: e.g. "qr.png" if you upload a QR image
+      name: "Shivam Dingane",
+      degrees: "M.Tech (Design Engineering), B.E. (Mechanical)",
+      phdStatus: "Ph.D. Pursuing — Mechanical Engineering",
+      location: "A/P Atake, Karad",
       email: "shivamdingane@gmail.com",
       phone: "+91 8329471518",
-      website: "https://engineeringscoops.in",
-      websiteLabel: "engineeringscoops.in",
       linktree: "https://linktr.ee/shivamdingane",
       orcid: "0009-0009-8892-4825",
 
-      kpis: [
-        { value: "HOD & IQAC", label: "Smt. Premalatai Chavan Poly." },
-        { value: "8.31 CGPA", label: "M.Tech Design (RIT Islampur)" },
-        { value: "1 Patent", label: "Gov. of India Design Patent" },
-        { value: "1 Book + 3 Papers", label: "Publications & Conference" }
+      profile: "A dedicated and passionate educator with a profound commitment to fostering intellectual growth and academic excellence. Seeking a professorship position where I can leverage my expertise in Mechanical Engineering research, innovative teaching methodologies, and mentorship skills to inspire students, contribute to scholarly research, and actively engage in the academic community.",
+
+      softwares: [
+        "AutoCAD", "ANSYS", "CATIA", "CREO", "LaTeX",
+        "MS Word", "MS Excel", "MS PowerPoint",
+        "Photoshop", "Illustrator", "Google Workspace"
       ],
 
-      summary: "Dedicated Mechanical Engineering educator, researcher, and academic software developer serving as Head of the Mechanical Engineering Department and IQAC Head at Smt. Premalatai Chavan Polytechnic, Karad. Pursuing a Ph.D. in Mechanical Engineering at Shivaji University, Kolhapur, with research interests spanning Physics-Informed Neural Networks (PINNs), bearing fault diagnosis, finite element vibration analysis, and CAD/CAE impact simulation. Founder of Engineering Scoops (UDYAM-MH-30-0208114), an MSME-registered platform automating Outcome-Based Education (OBE), result analytics, and academic administration for MSBTE polytechnic institutes.",
+      interpersonal: [
+        { name: "Management", rating: "★★★★★" },
+        { name: "Leadership", rating: "★★★★★" },
+        { name: "Communication", rating: "★★★★☆" },
+        { name: "Teamwork", rating: "★★★★★" }
+      ],
+
+      languages: [
+        { name: "English", pct: 90 },
+        { name: "Hindi", pct: 85 },
+        { name: "Marathi", pct: 90 }
+      ],
+
+      hobbies: [
+        "Technical reading & academic content creation",
+        "CAD/CAE modeling & mechanical prototyping",
+        "Chess & analytical strategy games",
+        "Morning walks & cycling"
+      ],
 
       experience: [
         {
-          title: "Head of Department — Mechanical Engineering & IQAC Head",
+          role: "Head of Department — Mechanical Engineering",
           org: "Smt. Premalatai Chavan Polytechnic, Karad",
-          date: "June 2022 – Present",
-          bullets: [
-            "Lead departmental administration, academic planning, Outcome-Based Education (OBE) implementation, and IQAC quality workflows.",
-            "Teach core diploma mechanical engineering courses including Theory of Machines (TOM), Design of Machine Elements (DME), Strength of Materials (SOM), and Engineering Graphics & Mechanics (EGM).",
-            "Conducted a One-Week Faculty Development Training Programme on Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques (January 2024).",
-            "Founded and coordinate the PCPK Chess Club with institutional approval to promote analytical thinking and competitive chess."
+          period: "Since June 2022",
+          points: [
+            "Leading departmental academics, faculty coordination, curriculum execution, and student mentorship.",
+            "Conducted One-Week Faculty Development Training Programme on Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques (January 2024)."
           ]
         },
         {
-          title: "Exam Controller, Officer Incharge & Vigilance Squad Roles",
-          org: "Maharashtra State Board of Technical Education (MSBTE), Mumbai & PCPK",
-          date: "2022 – 2024",
-          bullets: [
-            "Polytechnic Exam Controller & Exam Officer Incharge for MSBTE examinations (2023–2024).",
+          role: "Polytechnic Exam Controller & Officer Incharge",
+          org: "Maharashtra State Board of Technical Education (MSBTE), Mumbai",
+          period: "2023 – 2024",
+          points: [
+            "Oversaw examination administration, compliance, and smooth conduction of MSBTE polytechnic examinations."
+          ]
+        },
+        {
+          role: "External Vigilance Squad (MSBTE) & Internal Vigilance Squad (PCPK)",
+          org: "MSBTE, Mumbai & Smt. Premalatai Chavan Polytechnic, Karad",
+          period: "2022 – 2024",
+          points: [
             "External Vigilance Squad for MSBTE (2022–2023) and Internal Vigilance Squad at Smt. Premalatai Chavan Polytechnic, Karad (2022–2024)."
-          ]
-        },
-        {
-          title: "Founder & Developer",
-          org: "Engineering Scoops (UDYAM-MH-30-0208114)",
-          date: "Active",
-          bullets: [
-            "Built and self-hosted academic SaaS tools (Teaching Planner, The Attainment Engine, Academic Manager, MSBTE Result Analysis, Scholarship Tracker, and Virtual Labs) on Ubuntu VPS.",
-            "Produce English, Hindi, and Marathi mechanical engineering video lectures on YouTube (Engineering Scoops & Engineering Scoops Marathi)."
           ]
         }
       ],
 
       education: [
         {
-          title: "Ph.D. in Mechanical Engineering (Pursuing)",
-          org: "Shivaji University, Kolhapur",
-          date: "2026 – Present",
-          bullets: [
-            "Qualified Shivaji University Ph.D. Entrance Test (PET) in Mechanical Engineering (Oct 2026, 62 marks).",
-            "Focus: Physics-Informed Neural Networks (PINNs) for bearing fault diagnosis and Remaining Useful Life (RUL) prediction under transient loads."
+          degree: "Ph.D. Pursuing — Mechanical Engineering",
+          inst: "Department of Mechanical Engineering",
+          year: "Pursuing",
+          details: [
+            "Research focus aligned with mechanical design, vibration analysis, and structural/thermal engineering."
           ]
         },
         {
-          title: "M.Tech in Design Engineering (CGPA: 8.31 — First Class Distinction)",
-          org: "Rajarambapu Institute of Technology (RIT), Islampur",
-          date: "2024",
-          bullets: []
+          degree: "M.Tech in Design Engineering (CGPA: 8.31)",
+          inst: "Rajarambapu Institute of Technology (RIT), Islampur",
+          year: "2024",
+          details: [
+            "Completed Master's degree in Design Engineering with First Class Distinction."
+          ]
         },
         {
-          title: "B.E. in Mechanical Engineering (78.50% — First Class Distinction)",
-          org: "Mechanical Engineering",
-          date: "2020",
-          bullets: []
+          degree: "B.E. in Mechanical Engineering (78.50%)",
+          inst: "Mechanical Engineering",
+          year: "2020",
+          details: [
+            "Bachelor's degree in Mechanical Engineering with First Class Distinction."
+          ]
         },
         {
-          title: "Diploma in Mechanical Engineering (71.65% — First Class)",
-          org: "Rayat Shikshan Sanstha's Karmaveer Bhaurao Patil (KBP) Polytechnic, Satara",
-          date: "2016",
-          bullets: []
+          degree: "Diploma in Mechanical Engineering (71.65%)",
+          inst: "RSS's Karmaveer Bhaurao Patil (KBP) Polytechnic, Satara",
+          year: "2016",
+          details: [
+            "Completed Diploma in Mechanical Engineering with First Class."
+          ]
         },
         {
-          title: "SSC (74.80%)",
-          org: "Ideal English Medium School, Karad (Maharashtra State Board, Pune / Kolhapur Division)",
-          date: "2013",
-          bullets: []
+          degree: "SSC (74.80%)",
+          inst: "Ideal English Medium School, Karad — Maharashtra State Board, Pune (Kolhapur Division)",
+          year: "2013",
+          details: [
+            "Secondary School Certificate examination."
+          ]
         }
       ],
 
-      patentsAndBooks: [
+      achievements: [
         {
+          patent: true,
           title: 'Design Patent: "A Safety Helmet According to Indian Perspective"',
-          venue: "Office of the Controller General of Patents, Designs & Trade Marks, Govt. of India — Journal No. 24/2020 (12/06/2020)",
-          status: "Published Patent",
-          gold: true
+          meta: "Accepted & Published, Journal No. 24/2020 (12/06/2020) — Office of the Controller General of Patents, Designs & Trade Marks, Govt. of India"
         },
         {
+          patent: true,
           title: "Authored Book: Fluid Mechanics and Machinery",
-          venue: "Distributed on Amazon Kindle & Google Play Books",
-          status: "Published Book",
-          gold: true
-        }
-      ],
-
-      publications: [
-        {
-          title: "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique",
-          venue: "International Conference on Advancements in Science, Technology and Management (ICASTM)",
-          status: "Conference (2024)"
+          meta: "Published with distribution on Amazon Kindle and Google Play Books"
         },
         {
-          title: "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects",
-          venue: "International Journal of Innovative Research in Technology (IJIRT)",
-          status: "Journal"
-        },
-        {
-          title: "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials",
-          venue: "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)",
-          status: "Journal"
-        },
-        {
-          title: "Review Manuscript on Bearing Remaining Useful Life (RUL) Prediction Frameworks",
-          venue: "Sādhanā",
-          status: "Submitted (Oct 2026)"
-        },
-        {
-          title: "Automating Outcome-Based Education: A Python-Driven Learning Analytics Web Application for Course Outcome Attainment",
-          venue: "Interactive Technology and Smart Education",
-          status: "Submitted (Oct 2026)"
-        }
-      ],
-
-      awardsAndCerts: [
-        {
+          patent: false,
           title: 'Best Project Award — "A Motorcycle Helmet According to Indian Perspective"',
-          meta: "Spectrum 2K20 • AGTI's DACOE, Karad",
-          desc: "Recognized for ergonomic, India-focused helmet design and engineering execution."
+          meta: "Spectrum 2K20, AGTI's DACOE, Karad"
         },
         {
-          title: "Additional Certifications & Competencies",
-          meta: "Digital Marketing • Branding • Communication",
-          desc: "Certified and experienced in digital marketing, communication skills, budgeting, branding, color psychology, photography, and Google Docs."
+          patent: false,
+          title: 'Conference Paper: "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique"',
+          meta: "International Conference on Advancements in Science, Technology and Management (ICASTM), 2024"
+        },
+        {
+          patent: false,
+          title: 'Journal Paper: "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects"',
+          meta: "International Journal of Innovative Research in Technology (IJIRT)"
+        },
+        {
+          patent: false,
+          title: 'Journal Paper: "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials"',
+          meta: "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)"
+        },
+        {
+          patent: false,
+          title: "Faculty Development Programme & Skill Certifications",
+          meta: "Conducted One-Week FDP on Research Methodology, IPR & Entrepreneurship (Jan 2024); certified/skilled in Digital Marketing, Communication Skills, Budget, Branding, Color Psychology, Photography & Google Docs"
         }
-      ],
-
-      projects: [
-        {
-          title: "Teaching Planner, Attainment Engine, Academic Manager & Result Analysis",
-          meta: "Python • Streamlit • PostgreSQL • ReportLab",
-          desc: "Full-stack MSBTE academic automation and CO/PO attainment suite deployed for polytechnic departments."
-        },
-        {
-          title: "Subclavicular Chest Protective Sports Guard",
-          meta: "PTC Creo • ANSYS Explicit Dynamics",
-          desc: "Parametric 3D CAD modeling and finite element blunt-impact load distribution simulation."
-        },
-        {
-          title: "Custom Lecture Whiteboard Desktop App",
-          meta: "Python • PyInstaller",
-          desc: "Stylus-enabled teaching whiteboard with PDF annotation, geometric drawing tools, and live lecture support."
-        },
-        {
-          title: "Virtual Labs (CNC & Material Science)",
-          meta: "Desktop Apps • License Key Management",
-          desc: "Interactive educational lab applications for polytechnic instruction with integrated billing and license control."
-        }
-      ],
-
-      skills: [
-        {
-          label: "Courses Taught",
-          items: ["Theory of Machines (TOM)", "Design of Machine Elements (DME)", "Strength of Materials (SOM)", "Engineering Mechanics", "Engineering Graphics & Mechanics (EGM)", "Fluid Mechanics & Machinery"]
-        },
-        {
-          label: "Software & CAE Tools",
-          items: ["AutoCAD", "ANSYS", "CATIA", "PTC Creo", "LaTeX / Overleaf", "MATLAB", "PyTorch", "Python & Streamlit", "MS Word", "MS Excel", "MS PowerPoint", "Photoshop", "Illustrator", "Google Workspace"]
-        },
-        {
-          label: "Interpersonal & Leadership Strengths",
-          items: ["Management", "Leadership", "Communication", "Teamwork", "OBE & IQAC Governance", "Exam Administration"]
-        }
-      ],
-
-      languages: [
-        { name: "English", level: 90 },
-        { name: "Hindi", level: 85 },
-        { name: "Marathi", level: 90 }
       ],
 
       references: [
@@ -624,167 +502,142 @@
 
       declaration: {
         text: "I certify that the information provided in this CV is accurate and complete to the best of my knowledge. I authorize verification of the details provided and consent to background checks as necessary for employment consideration.",
-        date: "Updated: December 2026 (Original CV: 25 January 2026)",
-        signature: "Shivam S. Dingane"
+        date: "Date: 25th of January, 2026",
+        sign: "Shivam Dingane"
       }
     };
 
-    /* Render Engine */
-    const app = document.getElementById('app');
-    app.innerHTML = `
-      <header class="hero">
-        <div class="hero-top">
-          <div>
-            <h1>${CV_DATA.name}</h1>
-            <div class="subtitle">${CV_DATA.designation}</div>
-            <div class="affiliation">${CV_DATA.affiliation}</div>
-          </div>
+    const initials = RESUME.name.split(" ").map(p => p[0]).slice(0, 2).join("");
+
+    document.getElementById("cv-root").innerHTML = `
+      <header class="header">
+        <div class="avatar-wrap">
+          <img src="${RESUME.photo}" alt="${RESUME.name}" onerror="this.style.display='none'; this.parentElement.textContent='${initials}';" />
         </div>
-        <div class="contact-grid">
-          <span>📍 ${CV_DATA.location}</span>
-          <span>✉️ <a href="mailto:${CV_DATA.email}">${CV_DATA.email}</a></span>
-          <span>📞 <a href="tel:${CV_DATA.phone.replace(/\s+/g,'')}">${CV_DATA.phone}</a></span>
-          <span>🌐 <a href="${CV_DATA.website}" target="_blank">${CV_DATA.websiteLabel}</a></span>
-          <span>🔗 <a href="${CV_DATA.linktree}" target="_blank">Linktree</a></span>
-          <span>🆔 ORCID: <a href="https://orcid.org/${CV_DATA.orcid}" target="_blank">${CV_DATA.orcid}</a></span>
+        <div>
+          <h1>${RESUME.name}</h1>
+          <div class="degree-line">${RESUME.degrees}</div>
+          <span class="phd-pill">${RESUME.phdStatus}</span>
+          <div class="contacts">
+            <span>📍 ${RESUME.location}</span>
+            <span>✉️ <a href="mailto:${RESUME.email}">${RESUME.email}</a></span>
+            <span>📞 <a href="tel:${RESUME.phone.replace(/[^+\d]/g,'')}">${RESUME.phone}</a></span>
+            <span>🔗 <a href="${RESUME.linktree}" target="_blank">linktr.ee/shivamdingane</a></span>
+            <span>🆔 ORCID: <a href="https://orcid.org/${RESUME.orcid}" target="_blank">${RESUME.orcid}</a></span>
+          </div>
         </div>
       </header>
 
-      <div class="kpi-strip">
-        ${CV_DATA.kpis.map(k => `
-          <div class="kpi-card">
-            <div class="kpi-value">${k.value}</div>
-            <div class="kpi-label">${k.label}</div>
-          </div>
-        `).join('')}
-      </div>
-
-      <main class="cv-body">
-        <section>
-          <h2 class="section-title">Profile</h2>
-          <p class="summary-text">${CV_DATA.summary}</p>
-        </section>
-
-        <section>
-          <h2 class="section-title">Experience & Academic Leadership</h2>
-          ${CV_DATA.experience.map(item => `
-            <div class="timeline-item">
-              <div class="item-header">
-                <div class="item-title">${item.title}</div>
-                <div class="item-date">${item.date}</div>
-              </div>
-              <div class="item-org">${item.org}</div>
-              <ul class="item-bullets">
-                ${item.bullets.map(b => `<li>${b}</li>`).join('')}
-              </ul>
+      <div class="layout">
+        <aside class="sidebar">
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Softwares</h2>
+            <div class="chips">
+              ${RESUME.softwares.map(s => `<span class="chip">${s}</span>`).join("")}
             </div>
-          `).join('')}
-        </section>
+          </section>
 
-        <section>
-          <h2 class="section-title">Education</h2>
-          ${CV_DATA.education.map(item => `
-            <div class="timeline-item">
-              <div class="item-header">
-                <div class="item-title">${item.title}</div>
-                <div class="item-date">${item.date}</div>
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Languages</h2>
+            ${RESUME.languages.map(l => `
+              <div class="skill-meter">
+                <div class="skill-meter-top"><span>${l.name}</span><span>${l.pct}%</span></div>
+                <div class="meter"><span style="width:${l.pct}%"></span></div>
               </div>
-              <div class="item-org">${item.org}</div>
-              ${item.bullets.length ? `<ul class="item-bullets">${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
-            </div>
-          `).join('')}
-        </section>
+            `).join("")}
+          </section>
 
-        <section>
-          <h2 class="section-title">Design Patent & Authored Book</h2>
-          ${CV_DATA.patentsAndBooks.map(p => `
-            <div class="pub-item">
-              <strong>${p.title}</strong> — <em>${p.venue}</em>
-              <span class="pub-badge ${p.gold ? 'gold' : ''}">${p.status}</span>
-            </div>
-          `).join('')}
-        </section>
-
-        <section>
-          <h2 class="section-title">Research Publications & Conferences</h2>
-          ${CV_DATA.publications.map(p => `
-            <div class="pub-item">
-              <strong>${p.title}</strong> — <em>${p.venue}</em>
-              <span class="pub-badge">${p.status}</span>
-            </div>
-          `).join('')}
-        </section>
-
-        <section>
-          <h2 class="section-title">Awards & Certifications</h2>
-          <div class="grid-2">
-            ${CV_DATA.awardsAndCerts.map(a => `
-              <div class="card">
-                <h4>${a.title}</h4>
-                <div class="meta">${a.meta}</div>
-                <p>${a.desc}</p>
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Interpersonal Skills</h2>
+            ${RESUME.interpersonal.map(i => `
+              <div class="skill-meter-top" style="margin-bottom:6px;">
+                <span>${i.name}</span>
+                <span class="stars">${i.rating}</span>
               </div>
-            `).join('')}
-          </div>
-        </section>
+            `).join("")}
+          </section>
 
-        <section>
-          <h2 class="section-title">Software, Ed-Tech & Engineering Projects</h2>
-          <div class="grid-2">
-            ${CV_DATA.projects.map(p => `
-              <div class="card">
-                <h4>${p.title}</h4>
-                <div class="meta">${p.meta}</div>
-                <p>${p.desc}</p>
-              </div>
-            `).join('')}
-          </div>
-        </section>
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Hobbies</h2>
+            <ul class="side-list">
+              ${RESUME.hobbies.map(h => `<li>${h}</li>`).join("")}
+            </ul>
+          </section>
 
-        <section>
-          <h2 class="section-title">Skills, Software & Languages</h2>
-          ${CV_DATA.skills.map(g => `
-            <div class="skill-group">
-              <div class="skill-label">${g.label}</div>
-              <div class="tags">
-                ${g.items.map(t => `<span class="tag">${t}</span>`).join('')}
-              </div>
+          ${RESUME.qrImage ? `
+            <div class="qr-box">
+              <img src="${RESUME.qrImage}" alt="Digital Portfolio QR" />
+              <div>Scan to visit Digital Portfolio</div>
             </div>
-          `).join('')}
-          <div class="skill-group" style="margin-top:16px;">
-            <div class="skill-label">Languages</div>
-            <div class="lang-row">
-              ${CV_DATA.languages.map(l => `
-                <div class="lang-box">
-                  <div class="lang-head"><span>${l.name}</span><span>${l.level}%</span></div>
-                  <div class="bar-bg"><div class="bar-fill" style="width:${l.level}%"></div></div>
+          ` : ""}
+        </aside>
+
+        <main class="main">
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Profile</h2>
+            <p class="profile-p">${RESUME.profile}</p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Experience</h2>
+            ${RESUME.experience.map(e => `
+              <div class="entry">
+                <div class="entry-top">
+                  <div class="entry-title">${e.role}</div>
+                  <span class="badge">${e.period}</span>
                 </div>
-              `).join('')}
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 class="section-title">References</h2>
-          <div class="grid-2">
-            ${CV_DATA.references.map(r => `
-              <div class="ref-card">
-                <strong>${r.name}</strong><br/>
-                <span style="color:var(--muted);">${r.role}</span><br/>
-                <a href="mailto:${r.email}">${r.email}</a>
+                <div class="entry-sub">${e.org}</div>
+                <ul>${e.points.map(p => `<li>${p}</li>`).join("")}</ul>
               </div>
-            `).join('')}
-          </div>
+            `).join("")}
+          </section>
 
-          <div class="declaration">
-            <p>${CV_DATA.declaration.text}</p>
-            <div class="decl-footer">
-              <span>${CV_DATA.declaration.date}</span>
-              <span>Signature: ${CV_DATA.declaration.signature}</span>
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Education</h2>
+            ${RESUME.education.map(ed => `
+              <div class="entry">
+                <div class="entry-top">
+                  <div class="entry-title">${ed.degree}</div>
+                  <span class="badge teal">${ed.year}</span>
+                </div>
+                <div class="entry-sub">${ed.inst}</div>
+                <ul>${ed.details.map(d => `<li>${d}</li>`).join("")}</ul>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>Achievements, Patents & Publications</h2>
+            ${RESUME.achievements.map(a => `
+              <div class="ach-card ${a.patent ? "patent" : ""}">
+                <div class="ach-title">${a.title}</div>
+                <div class="ach-meta">${a.meta}</div>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head"><span class="dot"></span>References</h2>
+            <div class="ref-grid">
+              ${RESUME.references.map(r => `
+                <div class="ref-box">
+                  <strong>${r.name}</strong><br/>
+                  <span style="color:var(--muted);">${r.role}</span><br/>
+                  <a href="mailto:${r.email}">${r.email}</a>
+                </div>
+              `).join("")}
             </div>
-          </div>
-        </section>
-      </main>
+
+            <div class="decl">
+              <p>${RESUME.declaration.text}</p>
+              <div class="decl-row">
+                <span>${RESUME.declaration.date}</span>
+                <span>Signature: ${RESUME.declaration.sign}</span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
     `;
   </script>
 </body>
