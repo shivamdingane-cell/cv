@@ -25,6 +25,8 @@
       --sidebar-bg: #f3f4f6;
       --page-bg: #e5e7eb;
       --surface: #ffffff;
+      /* Seamless Vector Engineering Pattern Art for Left Column */
+      --left-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M0 60 H240 M0 120 H240 M0 180 H240 M60 0 V240 M120 0 V240 M180 0 V240' stroke='%23d7dce2' stroke-width='0.7' fill='none'/%3E%3Cpath d='M0 240 L240 0 M-120 120 L120 -120 M120 360 L360 120' stroke='%23e2e6ec' stroke-width='0.8' fill='none'/%3E%3Ccircle cx='120' cy='120' r='54' stroke='%23cfd5de' stroke-width='1' stroke-dasharray='6 4' fill='none'/%3E%3Ccircle cx='120' cy='120' r='34' stroke='%23d6dce4' stroke-width='0.9' fill='none'/%3E%3Ccircle cx='120' cy='120' r='10' stroke='%23f26522' stroke-opacity='0.38' stroke-width='1.1' fill='none'/%3E%3Ccircle cx='120' cy='120' r='2.5' fill='%23f26522' fill-opacity='0.6'/%3E%3Ccircle cx='0' cy='0' r='34' stroke='%23d5dbe3' stroke-width='0.9' fill='none'/%3E%3Ccircle cx='240' cy='0' r='34' stroke='%23d5dbe3' stroke-width='0.9' fill='none'/%3E%3Ccircle cx='0' cy='240' r='34' stroke='%23d5dbe3' stroke-width='0.9' fill='none'/%3E%3Ccircle cx='240' cy='240' r='34' stroke='%23d5dbe3' stroke-width='0.9' fill='none'/%3E%3Cpath d='M55 60 H65 M60 55 V65 M175 180 H185 M180 175 V185' stroke='%23f26522' stroke-opacity='0.52' stroke-width='1.2' fill='none'/%3E%3Cpath d='M176 60 H184 M180 56 V64 M56 180 H64 M60 176 V184' stroke='%239ca3af' stroke-opacity='0.6' stroke-width='1' fill='none'/%3E%3Cpath d='M0 20 H8 M0 40 H5 M0 60 H12 M0 80 H5 M0 100 H8 M0 120 H14 M0 140 H5 M0 160 H8 M0 180 H12 M0 200 H5 M0 220 H8' stroke='%239ca3af' stroke-opacity='0.55' stroke-width='1' fill='none'/%3E%3Crect x='0' y='118' width='4' height='4' fill='%23f26522' fill-opacity='0.7'/%3E%3C/svg%3E");
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -236,18 +238,35 @@
       text-decoration: underline;
     }
 
-    /* Two-Column Editorial Grid */
+    /* Two-Column Grid with Pattern Art Filling Left Column Below Sidebar Content */
     .grid {
       display: grid;
       grid-template-columns: 270px 1fr;
+      align-items: start;
+      background-image:
+        var(--left-pattern),
+        linear-gradient(
+          to right,
+          var(--sidebar-bg) 0,
+          var(--sidebar-bg) 270px,
+          var(--border) 270px,
+          var(--border) 271px,
+          #ffffff 271px,
+          #ffffff 100%
+        );
+      background-size: 270px 270px, 100% 100%;
+      background-position: left top, left top;
+      background-repeat: repeat-y, no-repeat;
     }
     .sidebar {
       background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
-      padding: 30px 24px;
+      padding: 30px 24px 26px;
+      border-bottom: 2px solid var(--orange);
+      position: relative;
     }
     .main {
       padding: 30px 38px;
+      background: #ffffff;
     }
 
     /* Section Headings */
@@ -596,15 +615,21 @@
       .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 26px 18px; gap: 16px; }
       .hero-hod { margin-left: 0; display: block; width: fit-content; margin-inline: auto; }
       .hero-contacts { justify-content: center; }
-      .grid { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 24px 18px; }
+      .grid {
+        grid-template-columns: 1fr;
+        background: #ffffff !important;
+      }
+      .sidebar {
+        border-bottom: 2px solid var(--orange);
+        padding: 24px 18px;
+      }
       .main { padding: 24px 18px; }
       .ref-grid { grid-template-columns: 1fr; }
       .record-flex { flex-direction: column; align-items: flex-start; }
       .topbar-brand span { display: none; }
     }
 
-    /* Print / Save as PDF — True 2-Column A4 Layout Across Pages */
+    /* Print / Save as PDF — Continuous 2-Column A4 Layout + Left Pattern Art */
     @page {
       size: A4 portrait;
       margin: 8mm;
@@ -646,18 +671,23 @@
         font-size: 0.72rem;
       }
 
-      /* Left sidebar (58mm) + larger Right main column across multi-page A4 */
+      /* Left sidebar (58mm) + Continuous Vector Pattern Art down ALL Pages */
       .grid {
         display: block !important;
-        background: linear-gradient(
-          to right,
-          var(--sidebar-bg) 0,
-          var(--sidebar-bg) 58mm,
-          var(--border) 58mm,
-          var(--border) calc(58mm + 1px),
-          #ffffff calc(58mm + 1px),
-          #ffffff 100%
-        );
+        background-image:
+          var(--left-pattern),
+          linear-gradient(
+            to right,
+            var(--sidebar-bg) 0,
+            var(--sidebar-bg) 58mm,
+            var(--border) 58mm,
+            var(--border) calc(58mm + 1px),
+            #ffffff calc(58mm + 1px),
+            #ffffff 100%
+          ) !important;
+        background-size: 58mm 58mm, 100% 100% !important;
+        background-position: left top, left top !important;
+        background-repeat: repeat-y, no-repeat !important;
       }
       .grid::after {
         content: "";
@@ -667,13 +697,14 @@
       .sidebar {
         float: left;
         width: 58mm;
-        background: transparent !important;
-        border-right: none !important;
-        padding: 15px 13px;
+        background: var(--sidebar-bg) !important;
+        border-bottom: 2px solid var(--orange) !important;
+        padding: 15px 13px 14px;
       }
       .main {
         margin-left: 58mm;
         padding: 15px 18px;
+        background: transparent !important;
       }
 
       .section { margin-bottom: 15px; }
@@ -694,7 +725,7 @@
       .ref-card { padding: 9px 11px; font-size: 0.73rem; }
       .declaration { margin-top: 12px; padding-top: 9px; font-size: 0.71rem; }
 
-      .hero, .grid, .hero-phd, .hero-hod, .tag.lead, .tl-date, .bar > i, .record, .record.highlight, .ref-card, .btn-buy, .hobby-list li {
+      .hero, .grid, .sidebar, .hero-phd, .hero-hod, .tag.lead, .tl-date, .bar > i, .record, .record.highlight, .ref-card, .btn-buy, .hobby-list li {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
