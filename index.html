@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shivam Dingane | Curriculum Vitae</title>
+  <title>Shivam S. Dingane | Curriculum Vitae</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #13294b;
-      --indigo: #1f4e78;
+      --navy: #0e1638;
+      --indigo: #1e3a6e;
       --teal: #0f766e;
-      --amber: #d97706;
-      --amber-soft: #fef3c7;
-      --teal-soft: #ccfbf1;
-      --bg: #eef2f6;
+      --gold: #f4b400;
+      --gold-dark: #b45309;
+      --gold-soft: #fef6db;
+      --teal-soft: #dcfce7;
+      --blue-soft: #e7eef9;
+      --bg: #eef2f7;
       --card: #ffffff;
       --ink: #1e293b;
       --muted: #526071;
       --line: #dbe3ec;
-      --shadow: 0 14px 40px rgba(19, 41, 75, 0.1);
+      --shadow: 0 14px 40px rgba(14, 22, 56, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,49 +32,82 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(15, 118, 110, 0.08), transparent 40%),
-        radial-gradient(circle at 88% 15%, rgba(217, 119, 6, 0.08), transparent 42%),
+        radial-gradient(circle at 10% 8%, rgba(244, 180, 0, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(15, 118, 110, 0.1), transparent 38%),
         var(--bg);
       color: var(--ink);
       line-height: 1.58;
     }
 
-    /* Sticky Bar (Hidden in Print) */
+    /* Sticky Top Action Bar (Hidden in Print) */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(19, 41, 75, 0.96);
+      z-index: 60;
+      background: rgba(14, 22, 56, 0.96);
       backdrop-filter: blur(10px);
       color: #fff;
       padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 3px solid var(--amber);
+      border-bottom: 3px solid var(--gold);
     }
-    .topbar-title { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.4px; }
-    .topbar-actions { display: flex; gap: 10px; }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.4px;
+    }
+    .topbar-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
     .btn {
       padding: 7px 14px;
       border-radius: 7px;
       border: none;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.83rem;
+      font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .btn-amber { background: var(--amber); color: #fff; }
-    .btn-amber:hover { background: #b45309; }
-    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
-    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: #ffc928; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+    .btn-buy {
+      margin-top: 9px;
+      background: var(--navy);
+      color: #fff;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+    .btn-buy:hover { background: var(--indigo); }
+    .btn-buy-outline {
+      margin-top: 9px;
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid #f0d070;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
 
     /* Sheet */
     .sheet {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 26px auto;
       background: var(--card);
       border-radius: 16px;
@@ -83,27 +120,27 @@
     .header {
       background: linear-gradient(125deg, var(--navy) 0%, var(--indigo) 62%, var(--teal) 100%);
       color: #fff;
-      padding: 36px 40px;
+      padding: 34px 38px;
       display: grid;
-      grid-template-columns: 132px 1fr;
+      grid-template-columns: 136px 1fr;
       gap: 28px;
       align-items: center;
-      border-bottom: 4px solid var(--amber);
+      border-bottom: 4px solid var(--gold);
     }
     .avatar-wrap {
-      width: 132px;
-      height: 152px;
+      width: 136px;
+      height: 158px;
       border-radius: 14px;
       overflow: hidden;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-      background: var(--navy);
+      border: 3px solid var(--gold);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+      background: #0b1026;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Fraunces', serif;
-      font-size: 2.2rem;
-      color: var(--amber-soft);
+      font-size: 2.3rem;
+      color: var(--gold);
     }
     .avatar-wrap img {
       width: 100%;
@@ -121,36 +158,36 @@
     .degree-line {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--amber-soft);
-      margin-bottom: 4px;
+      color: #fde68a;
     }
     .phd-pill {
       display: inline-block;
-      margin-top: 4px;
-      padding: 3px 11px;
+      margin-top: 7px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
-      background: rgba(204, 251, 241, 0.18);
-      color: #ccfbf1;
-      border: 1px solid rgba(204, 251, 241, 0.45);
+      background: rgba(244, 180, 0, 0.18);
+      color: #fef08a;
+      border: 1px solid rgba(244, 180, 0, 0.55);
     }
     .contacts {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      margin-top: 16px;
-      font-size: 0.86rem;
+      gap: 9px 18px;
+      margin-top: 15px;
+      font-size: 0.85rem;
     }
     .contacts a { color: #fff; text-decoration: none; border-bottom: 1px dashed rgba(255,255,255,0.5); }
+    .contacts a:hover { color: var(--gold); border-bottom-color: var(--gold); }
 
-    /* Two-column Editorial Layout */
+    /* Two-column Layout */
     .layout {
       display: grid;
-      grid-template-columns: 295px 1fr;
+      grid-template-columns: 300px 1fr;
     }
     .sidebar {
-      background: #f8fafc;
+      background: #f8fafd;
       border-right: 1px solid var(--line);
       padding: 28px 24px;
     }
@@ -167,19 +204,37 @@
       color: var(--navy);
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
       padding-bottom: 6px;
       margin-bottom: 12px;
       border-bottom: 2px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     .sec-head .dot {
       width: 10px;
       height: 10px;
       border-radius: 3px;
-      background: var(--amber);
+      background: var(--gold);
       flex-shrink: 0;
     }
     .sidebar .sec-head .dot { background: var(--teal); }
+
+    /* Sidebar Elements */
+    .sub-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    .sub-label:first-of-type { margin-top: 0; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
@@ -187,16 +242,25 @@
       font-weight: 600;
       padding: 4px 9px;
       border-radius: 6px;
-      background: #e6eff8;
+      background: var(--blue-soft);
       color: var(--navy);
     }
-    .chip.teal { background: var(--teal-soft); color: var(--teal); }
+    .chip.core {
+      background: var(--navy);
+      color: var(--gold);
+    }
+    .chip.ai {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #a5f3fc;
+    }
 
     .skill-meter { margin-bottom: 10px; }
     .skill-meter-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      align-items: center;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 4px;
@@ -210,28 +274,48 @@
     .meter > span {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, var(--indigo), var(--teal));
+      background: linear-gradient(90deg, var(--navy), var(--teal));
       border-radius: 999px;
     }
 
-    .stars { color: var(--amber); font-size: 0.88rem; letter-spacing: 1px; }
-    .side-list { list-style: none; font-size: 0.83rem; color: var(--muted); }
-    .side-list li { margin-bottom: 6px; padding-left: 10px; border-left: 2px solid var(--amber); }
-
-    .qr-box {
-      margin-top: 14px;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #fff;
-      text-align: center;
-      font-size: 0.76rem;
-      color: var(--muted);
+    .star-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
     }
-    .qr-box img { width: 108px; height: 108px; object-fit: contain; margin-bottom: 6px; }
+    .stars-svg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .stars-svg .rating-num {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 5px;
+      font-weight: 700;
+    }
+
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    .hobby-pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
 
     /* Main Content */
-    .profile-p { font-size: 0.92rem; color: var(--ink); text-align: justify; }
+    .profile-p { font-size: 0.91rem; color: var(--ink); text-align: justify; }
 
     .entry {
       position: relative;
@@ -249,37 +333,78 @@
     }
     .entry-title { font-weight: 700; font-size: 0.96rem; color: var(--navy); }
     .badge {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 999px;
-      background: var(--amber-soft);
-      color: #92400e;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
     }
-    .badge.teal { background: var(--teal-soft); color: var(--teal); }
+    .badge.teal { background: #ccfbf1; color: var(--teal); }
+    .badge.navy { background: var(--blue-soft); color: var(--navy); }
     .entry-sub { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
     .entry ul { padding-left: 17px; font-size: 0.88rem; }
     .entry li { margin-bottom: 3px; }
 
-    .ach-card {
+    /* Highlight Cards */
+    .item-card {
       border: 1px solid var(--line);
       border-left: 4px solid var(--teal);
-      border-radius: 8px;
-      padding: 10px 13px;
-      margin-bottom: 9px;
+      border-radius: 9px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
       background: #fcfdfe;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
     }
-    .ach-card.patent { border-left-color: var(--amber); background: #fffdf7; }
-    .ach-title { font-weight: 700; color: var(--navy); }
-    .ach-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .item-card:last-child { margin-bottom: 0; }
+    .item-card.patent { border-left-color: var(--gold); background: #fffdf5; }
+    .item-card.book { border-left-color: var(--indigo); background: #f8fbff; }
+    .item-card.ach { border-left-color: #0284c7; background: #f8fcff; }
+    .item-title { font-weight: 700; color: var(--navy); font-size: 0.93rem; }
+    .item-meta { font-size: 0.81rem; color: var(--muted); margin-top: 3px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
+    /* Publication Tabs */
+    .pub-tabs {
+      display: inline-flex;
+      gap: 5px;
+      background: #edf2f7;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .pub-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pub-tab.active {
+      background: var(--navy);
+      color: var(--gold);
+    }
+    .pub-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--teal);
+      margin: 12px 0 7px;
+    }
+    .pub-group-label:first-child { margin-top: 0; }
+    .pub-hidden { display: none; }
+
+    /* References & Declaration */
     .ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .ref-box {
       border: 1px solid var(--line);
       border-radius: 9px;
       padding: 12px 14px;
-      background: #f8fafc;
+      background: #f8fafd;
       font-size: 0.85rem;
     }
     .ref-box strong { color: var(--navy); font-size: 0.92rem; }
@@ -303,35 +428,39 @@
     }
 
     @media (max-width: 820px) {
-      .header { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 28px 20px; }
+      .header { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 26px 20px; }
       .contacts { justify-content: center; }
       .layout { grid-template-columns: 1fr; }
       .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
       .main { padding: 24px 20px; }
       .ref-grid { grid-template-columns: 1fr; }
-      .topbar-title { display: none; }
+      .topbar-brand span { display: none; }
     }
 
     @page { size: A4; margin: 10mm; }
     @media print {
       body { background: #fff; }
-      .topbar { display: none !important; }
+      .topbar, .pub-tabs { display: none !important; }
+      .pub-hidden { display: block !important; }
       .sheet { margin: 0; border: none; box-shadow: none; border-radius: 0; max-width: 100%; }
-      .header, .badge, .chip, .meter > span, .ach-card, .sidebar {
+      .header, .badge, .chip, .meter > span, .item-card, .sidebar, .hobby-pill, .btn-buy {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .entry, .ach-card, .ref-box { break-inside: avoid; page-break-inside: avoid; }
+      .entry, .item-card, .ref-box { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
   <div class="topbar">
-    <div class="topbar-title">SHIVAM DINGANE • CURRICULUM VITAE</div>
+    <div class="topbar-brand">
+      <img src="./favicon.png" alt="Logo" onerror="this.style.display='none'" />
+      <span>SHIVAM S. DINGANE • CURRICULUM VITAE</span>
+    </div>
     <div class="topbar-actions">
       <a class="btn btn-ghost" href="https://linktr.ee/shivamdingane" target="_blank">Linktree ↗</a>
-      <button class="btn btn-amber" onclick="window.print()">Download / Print PDF</button>
+      <button class="btn btn-gold" onclick="window.print()">Download / Print PDF</button>
     </div>
   </div>
 
@@ -339,9 +468,9 @@
 
   <script>
     const RESUME = {
-      photo: "photo.jpg", // Upload photo.jpg to the same repo folder as index.html
-      qrImage: "",        // Optional: e.g. "qr.png" if you upload a QR image
-      name: "Shivam Dingane",
+      /* If your uploaded image has another name (case-sensitive!), update it here */
+      photoCandidates: ["./photo.jpg", "./Photo.jpg", "./photo.JPG", "./photo.jpeg", "./photo.png", "./Photo.png"],
+      name: "Shivam S. Dingane",
       degrees: "M.Tech (Design Engineering), B.E. (Mechanical)",
       phdStatus: "Ph.D. Pursuing — Mechanical Engineering",
       location: "A/P Atake, Karad",
@@ -352,17 +481,19 @@
 
       profile: "A dedicated and passionate educator with a profound commitment to fostering intellectual growth and academic excellence. Seeking a professorship position where I can leverage my expertise in Mechanical Engineering research, innovative teaching methodologies, and mentorship skills to inspire students, contribute to scholarly research, and actively engage in the academic community.",
 
-      softwares: [
-        "AutoCAD", "ANSYS", "CATIA", "CREO", "LaTeX",
+      softwareCore: ["PTC Creo", "ANSYS", "LaTeX"],
+      softwareOthers: [
+        "AutoCAD", "CATIA", "Python", "MATLAB",
         "MS Word", "MS Excel", "MS PowerPoint",
         "Photoshop", "Illustrator", "Google Workspace"
       ],
+      softwareAI: ["Google Gemini", "ChatGPT", "AI-Assisted Research & Productivity"],
 
       interpersonal: [
-        { name: "Management", rating: "★★★★★" },
-        { name: "Leadership", rating: "★★★★★" },
-        { name: "Communication", rating: "★★★★☆" },
-        { name: "Teamwork", rating: "★★★★★" }
+        { name: "Management", rating: 4.5 },
+        { name: "Leadership", rating: 4.5 },
+        { name: "Communication", rating: 4.5 },
+        { name: "Teamwork", rating: 4.5 }
       ],
 
       languages: [
@@ -371,12 +502,7 @@
         { name: "Marathi", pct: 90 }
       ],
 
-      hobbies: [
-        "Technical reading & academic content creation",
-        "CAD/CAE modeling & mechanical prototyping",
-        "Chess & analytical strategy games",
-        "Morning walks & cycling"
-      ],
+      hobbies: ["Chess", "Coding", "Teaching", "Martial Arts"],
 
       experience: [
         {
@@ -384,24 +510,24 @@
           org: "Smt. Premalatai Chavan Polytechnic, Karad",
           period: "Since June 2022",
           points: [
-            "Leading departmental academics, faculty coordination, curriculum execution, and student mentorship.",
+            "Leading departmental academics, faculty coordination, curriculum delivery, and student mentorship.",
             "Conducted One-Week Faculty Development Training Programme on Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques (January 2024)."
           ]
         },
         {
-          role: "Polytechnic Exam Controller & Officer Incharge",
+          role: "Polytechnic Exam Controller & Exam Officer Incharge",
           org: "Maharashtra State Board of Technical Education (MSBTE), Mumbai",
           period: "2023 – 2024",
           points: [
-            "Oversaw examination administration, compliance, and smooth conduction of MSBTE polytechnic examinations."
+            "Managed examination planning, board compliance, and smooth conduction of MSBTE polytechnic examinations."
           ]
         },
         {
-          role: "External Vigilance Squad (MSBTE) & Internal Vigilance Squad (PCPK)",
+          role: "External & Internal Vigilance Squad",
           org: "MSBTE, Mumbai & Smt. Premalatai Chavan Polytechnic, Karad",
           period: "2022 – 2024",
           points: [
-            "External Vigilance Squad for MSBTE (2022–2023) and Internal Vigilance Squad at Smt. Premalatai Chavan Polytechnic, Karad (2022–2024)."
+            "Served on the External Vigilance Squad for MSBTE, Mumbai (2022–2023) and Internal Vigilance Squad at Smt. Premalatai Chavan Polytechnic, Karad (2022–2024)."
           ]
         }
       ],
@@ -412,7 +538,7 @@
           inst: "Department of Mechanical Engineering",
           year: "Pursuing",
           details: [
-            "Research focus aligned with mechanical design, vibration analysis, and structural/thermal engineering."
+            "Research Focus: Machine Design, Ergonomics, Vibration, Product Design and Development."
           ]
         },
         {
@@ -428,7 +554,7 @@
           inst: "Mechanical Engineering",
           year: "2020",
           details: [
-            "Bachelor's degree in Mechanical Engineering with First Class Distinction."
+            "Completed Bachelor's degree in Mechanical Engineering with First Class Distinction."
           ]
         },
         {
@@ -444,46 +570,54 @@
           inst: "Ideal English Medium School, Karad — Maharashtra State Board, Pune (Kolhapur Division)",
           year: "2013",
           details: [
-            "Secondary School Certificate examination."
+            "Completed Secondary School Certificate examination."
           ]
         }
       ],
 
+      patents: [
+        {
+          title: 'Design Patent: "A Safety Helmet According to Indian Perspective"',
+          meta: "Accepted & Published • Journal No. 24/2020 • Date: 12/06/2020 — Office of the Controller General of Patents, Designs & Trade Marks, Government of India"
+        }
+      ],
+
+      books: [
+        {
+          title: "Fluid Mechanics and Machinery",
+          meta: "Published as Hard Copy (Print Edition) and eBook (Amazon Kindle & Google Play Books)",
+          buyUrl: "https://store.pothi.com/book/shivam-s-dingane-fluid-mechanics-machinery/",
+          buyLabel: "Buy Hard Copy (Pothi.com) ↗"
+        }
+      ],
+
+      publications: {
+        journal: [
+          {
+            title: "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects",
+            venue: "International Journal of Innovative Research in Technology (IJIRT)"
+          },
+          {
+            title: "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials",
+            venue: "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)"
+          }
+        ],
+        conference: [
+          {
+            title: "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique",
+            venue: "International Conference on Advancements in Science, Technology and Management (ICASTM), 2024"
+          }
+        ]
+      },
+
       achievements: [
         {
-          patent: true,
-          title: 'Design Patent: "A Safety Helmet According to Indian Perspective"',
-          meta: "Accepted & Published, Journal No. 24/2020 (12/06/2020) — Office of the Controller General of Patents, Designs & Trade Marks, Govt. of India"
-        },
-        {
-          patent: true,
-          title: "Authored Book: Fluid Mechanics and Machinery",
-          meta: "Published with distribution on Amazon Kindle and Google Play Books"
-        },
-        {
-          patent: false,
           title: 'Best Project Award — "A Motorcycle Helmet According to Indian Perspective"',
-          meta: "Spectrum 2K20, AGTI's DACOE, Karad"
+          meta: "Spectrum 2K20 • AGTI's DACOE, Karad"
         },
         {
-          patent: false,
-          title: 'Conference Paper: "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique"',
-          meta: "International Conference on Advancements in Science, Technology and Management (ICASTM), 2024"
-        },
-        {
-          patent: false,
-          title: 'Journal Paper: "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects"',
-          meta: "International Journal of Innovative Research in Technology (IJIRT)"
-        },
-        {
-          patent: false,
-          title: 'Journal Paper: "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials"',
-          meta: "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)"
-        },
-        {
-          patent: false,
-          title: "Faculty Development Programme & Skill Certifications",
-          meta: "Conducted One-Week FDP on Research Methodology, IPR & Entrepreneurship (Jan 2024); certified/skilled in Digital Marketing, Communication Skills, Budget, Branding, Color Psychology, Photography & Google Docs"
+          title: "Conducted One-Week Faculty Development Training Programme (FDP)",
+          meta: 'Topic: "Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques" • January 2024'
         }
       ],
 
@@ -503,16 +637,39 @@
       declaration: {
         text: "I certify that the information provided in this CV is accurate and complete to the best of my knowledge. I authorize verification of the details provided and consent to background checks as necessary for employment consideration.",
         date: "Date: 25th of January, 2026",
-        sign: "Shivam Dingane"
+        sign: "Shivam S. Dingane"
       }
     };
+
+    /* Exact 4.5-star SVG renderer */
+    function renderStars(rating, idx) {
+      const full = Math.floor(rating);
+      const hasHalf = rating % 1 >= 0.5;
+      const starPath = "M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z";
+      let html = `<span class="stars-svg" aria-label="${rating} out of 5 stars">`;
+      for (let i = 1; i <= 5; i++) {
+        if (i <= full) {
+          html += `<svg width="14" height="14" viewBox="0 0 24 24"><path d="${starPath}" fill="#f4b400"/></svg>`;
+        } else if (i === full + 1 && hasHalf) {
+          const gid = `halfStar-${idx}-${i}`;
+          html += `<svg width="14" height="14" viewBox="0 0 24 24">
+            <defs><linearGradient id="${gid}"><stop offset="50%" stop-color="#f4b400"/><stop offset="50%" stop-color="#dbe3ec"/></linearGradient></defs>
+            <path d="${starPath}" fill="url(#${gid})"/>
+          </svg>`;
+        } else {
+          html += `<svg width="14" height="14" viewBox="0 0 24 24"><path d="${starPath}" fill="#dbe3ec"/></svg>`;
+        }
+      }
+      html += `<span class="rating-num">${rating}</span></span>`;
+      return html;
+    }
 
     const initials = RESUME.name.split(" ").map(p => p[0]).slice(0, 2).join("");
 
     document.getElementById("cv-root").innerHTML = `
       <header class="header">
-        <div class="avatar-wrap">
-          <img src="${RESUME.photo}" alt="${RESUME.name}" onerror="this.style.display='none'; this.parentElement.textContent='${initials}';" />
+        <div class="avatar-wrap" id="avatar-box">
+          <img id="profile-photo" src="${RESUME.photoCandidates[0]}" alt="${RESUME.name}" />
         </div>
         <div>
           <h1>${RESUME.name}</h1>
@@ -531,14 +688,33 @@
       <div class="layout">
         <aside class="sidebar">
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Softwares</h2>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Softwares & AI</span></h2>
+            <div class="sub-label">Core Engineering & Publishing</div>
             <div class="chips">
-              ${RESUME.softwares.map(s => `<span class="chip">${s}</span>`).join("")}
+              ${RESUME.softwareCore.map(s => `<span class="chip core">${s}</span>`).join("")}
+            </div>
+            <div class="sub-label">AI Tools</div>
+            <div class="chips">
+              ${RESUME.softwareAI.map(s => `<span class="chip ai">${s}</span>`).join("")}
+            </div>
+            <div class="sub-label">Other Tools</div>
+            <div class="chips">
+              ${RESUME.softwareOthers.map(s => `<span class="chip">${s}</span>`).join("")}
             </div>
           </section>
 
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Languages</h2>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Interpersonal Skills</span></h2>
+            ${RESUME.interpersonal.map((item, idx) => `
+              <div class="star-row">
+                <span>${item.name}</span>
+                ${renderStars(item.rating, idx)}
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Languages</span></h2>
             ${RESUME.languages.map(l => `
               <div class="skill-meter">
                 <div class="skill-meter-top"><span>${l.name}</span><span>${l.pct}%</span></div>
@@ -548,38 +724,21 @@
           </section>
 
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Interpersonal Skills</h2>
-            ${RESUME.interpersonal.map(i => `
-              <div class="skill-meter-top" style="margin-bottom:6px;">
-                <span>${i.name}</span>
-                <span class="stars">${i.rating}</span>
-              </div>
-            `).join("")}
-          </section>
-
-          <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Hobbies</h2>
-            <ul class="side-list">
-              ${RESUME.hobbies.map(h => `<li>${h}</li>`).join("")}
-            </ul>
-          </section>
-
-          ${RESUME.qrImage ? `
-            <div class="qr-box">
-              <img src="${RESUME.qrImage}" alt="Digital Portfolio QR" />
-              <div>Scan to visit Digital Portfolio</div>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Hobbies</span></h2>
+            <div class="hobby-grid">
+              ${RESUME.hobbies.map(h => `<div class="hobby-pill">${h}</div>`).join("")}
             </div>
-          ` : ""}
+          </section>
         </aside>
 
         <main class="main">
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Profile</h2>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Profile</span></h2>
             <p class="profile-p">${RESUME.profile}</p>
           </section>
 
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Experience</h2>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Experience</span></h2>
             ${RESUME.experience.map(e => `
               <div class="entry">
                 <div class="entry-top">
@@ -593,7 +752,7 @@
           </section>
 
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Education</h2>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Education</span></h2>
             ${RESUME.education.map(ed => `
               <div class="entry">
                 <div class="entry-top">
@@ -607,17 +766,71 @@
           </section>
 
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>Achievements, Patents & Publications</h2>
-            ${RESUME.achievements.map(a => `
-              <div class="ach-card ${a.patent ? "patent" : ""}">
-                <div class="ach-title">${a.title}</div>
-                <div class="ach-meta">${a.meta}</div>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Patents</span></h2>
+            ${RESUME.patents.map(p => `
+              <div class="item-card patent">
+                <div class="item-title">${p.title}</div>
+                <div class="item-meta">${p.meta}</div>
               </div>
             `).join("")}
           </section>
 
           <section class="sec">
-            <h2 class="sec-head"><span class="dot"></span>References</h2>
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Books</span></h2>
+            ${RESUME.books.map(b => `
+              <div class="item-card book">
+                <div class="item-title">${b.title}</div>
+                <div class="item-meta">${b.meta}</div>
+                <div class="btn-row">
+                  <a class="btn btn-buy" href="${b.buyUrl}" target="_blank" rel="noopener">${b.buyLabel}</a>
+                </div>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head">
+              <span class="sec-head-left"><span class="dot"></span>Publications</span>
+              <div class="pub-tabs" role="tablist">
+                <button class="pub-tab active" data-filter="all">All (${RESUME.publications.journal.length + RESUME.publications.conference.length})</button>
+                <button class="pub-tab" data-filter="journal">Journal (${RESUME.publications.journal.length})</button>
+                <button class="pub-tab" data-filter="conference">Conference (${RESUME.publications.conference.length})</button>
+              </div>
+            </h2>
+
+            <div id="pub-journal">
+              <div class="pub-group-label">Journal Publications</div>
+              ${RESUME.publications.journal.map(j => `
+                <div class="item-card">
+                  <div class="item-title">${j.title}</div>
+                  <div class="item-meta">${j.venue}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div id="pub-conference" style="margin-top: 12px;">
+              <div class="pub-group-label">Conference Publications</div>
+              ${RESUME.publications.conference.map(c => `
+                <div class="item-card">
+                  <div class="item-title">${c.title}</div>
+                  <div class="item-meta">${c.venue}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>Achievements</span></h2>
+            ${RESUME.achievements.map(a => `
+              <div class="item-card ach">
+                <div class="item-title">${a.title}</div>
+                <div class="item-meta">${a.meta}</div>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="sec">
+            <h2 class="sec-head"><span class="sec-head-left"><span class="dot"></span>References</span></h2>
             <div class="ref-grid">
               ${RESUME.references.map(r => `
                 <div class="ref-box">
@@ -639,6 +852,30 @@
         </main>
       </div>
     `;
+
+    /* Automatic multi-extension photo fallback */
+    let photoIdx = 0;
+    const photoEl = document.getElementById("profile-photo");
+    photoEl.addEventListener("error", () => {
+      photoIdx++;
+      if (photoIdx < RESUME.photoCandidates.length) {
+        photoEl.src = RESUME.photoCandidates[photoIdx];
+      } else {
+        photoEl.style.display = "none";
+        document.getElementById("avatar-box").textContent = initials;
+      }
+    });
+
+    /* Publication Filter Tabs (All / Journal / Conference) */
+    document.querySelectorAll(".pub-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pub-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.filter;
+        document.getElementById("pub-journal").classList.toggle("pub-hidden", mode === "conference");
+        document.getElementById("pub-conference").classList.toggle("pub-hidden", mode === "journal");
+      });
+    });
   </script>
 </body>
 </html>
