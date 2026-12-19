@@ -575,8 +575,8 @@
       color: var(--navy);
     }
 
-    /* Responsive Mobile */
-    @media (max-width: 800px) {
+    /* Responsive Mobile (Screen ONLY — never affects A4 print) */
+    @media screen and (max-width: 800px) {
       .sheet { margin: 0; border-radius: 0; border: none; box-shadow: none; }
       .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 28px 20px; gap: 18px; }
       .hero-badges, .hero-contacts { justify-content: center; }
@@ -588,30 +588,102 @@
       .topbar-brand span { display: none; }
     }
 
-    /* Print / Save as PDF (Crisp A4) */
+    /* Print / Save as PDF — True 2-Column A4 Layout Across Pages */
     @page {
-      size: A4;
-      margin: 10mm;
+      size: A4 portrait;
+      margin: 8mm;
     }
     @media print {
-      body { background: #ffffff; }
+      body {
+        background: #ffffff;
+        font-size: 9pt;
+        line-height: 1.48;
+      }
       .topbar, .pub-filter { display: none !important; }
       .pub-hidden { display: block !important; }
+
       .sheet {
         margin: 0;
         max-width: 100%;
         border: none;
         border-radius: 0;
         box-shadow: none;
+        overflow: visible !important;
       }
-      .hero { padding: 24px 28px; }
-      .sidebar { padding: 22px 20px; }
-      .main { padding: 22px 26px; }
-      .hero, .sidebar, .tag.lead, .tl-date, .bar > i, .record.highlight, .ref-card, .btn-buy {
+
+      /* Compact 2-column Header on A4 */
+      .hero {
+        grid-template-columns: 92px 1fr;
+        gap: 18px;
+        padding: 18px 22px;
+      }
+      .portrait {
+        width: 92px;
+        height: 110px;
+      }
+      .hero-name { font-size: 1.75rem; }
+      .hero-role { font-size: 0.86rem; margin-top: 3px; }
+      .hero-contacts {
+        margin-top: 10px;
+        padding-top: 9px;
+        gap: 5px 14px;
+        font-size: 0.74rem;
+      }
+
+      /* Keep Left on Left (58mm) & Larger Right on Right across multi-page A4 */
+      .grid {
+        display: block !important;
+        background: linear-gradient(
+          to right,
+          var(--sidebar-bg) 0,
+          var(--sidebar-bg) 58mm,
+          var(--border) 58mm,
+          var(--border) calc(58mm + 1px),
+          #ffffff calc(58mm + 1px),
+          #ffffff 100%
+        );
+      }
+      .grid::after {
+        content: "";
+        display: table;
+        clear: both;
+      }
+      .sidebar {
+        float: left;
+        width: 58mm;
+        background: transparent !important;
+        border-right: none !important;
+        padding: 16px 14px;
+      }
+      .main {
+        margin-left: 58mm;
+        padding: 16px 18px;
+      }
+
+      /* Tighter Print Typography so it fits cleanly on 2 A4 pages */
+      .section { margin-bottom: 16px; }
+      .section-header { margin-bottom: 9px; padding-bottom: 4px; }
+      .section-title { font-size: 1rem; }
+      .tag { font-size: 0.7rem; padding: 3px 7px; }
+      .skill-row, .lang-top { font-size: 0.74rem; }
+      .hobby-list { gap: 5px; }
+      .hobby-list li { font-size: 0.7rem; padding: 4px 6px; }
+      .profile-text, .tl-list { font-size: 0.78rem; }
+      .tl-title { font-size: 0.85rem; }
+      .tl-org, .record-meta, .pub-venue { font-size: 0.73rem; }
+      .record { padding: 8px 11px; margin-bottom: 7px; }
+      .record-title, .pub-title { font-size: 0.8rem; }
+      .pub-entry { padding: 6px 0; }
+      .ref-grid { gap: 10px; }
+      .ref-card { padding: 9px 11px; font-size: 0.74rem; }
+      .declaration { margin-top: 12px; padding-top: 10px; font-size: 0.72rem; }
+
+      /* Preserve Colors & Avoid Awkward Mid-Item Cuts */
+      .hero, .grid, .tag.lead, .tl-date, .bar > i, .record.highlight, .ref-card, .btn-buy {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .timeline-block, .record, .pub-entry, .ref-card {
+      .timeline-block, .record, .pub-entry, .ref-card, .declaration {
         break-inside: avoid;
         page-break-inside: avoid;
       }
