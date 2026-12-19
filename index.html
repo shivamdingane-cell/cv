@@ -461,7 +461,7 @@
     .tl-list li:last-child { margin-bottom: 0; }
     .tl-list strong { color: var(--ink); font-weight: 600; }
 
-    /* Cards for Patents, Books, Achievements */
+    /* Cards for Lectures, Software, Patents, Books, Achievements */
     .record {
       padding: 11px 14px;
       border: 1px solid var(--border);
@@ -481,6 +481,13 @@
       align-items: center;
       gap: 16px;
     }
+    .record-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .record-title {
       font-size: 0.89rem;
       font-weight: 700;
@@ -491,6 +498,19 @@
       font-size: 0.8rem;
       color: var(--muted);
       margin-top: 3px;
+    }
+    .role-chip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--charcoal);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border-left: 2px solid var(--orange);
+      white-space: nowrap;
     }
 
     /* Publications Filter & List */
@@ -716,7 +736,7 @@
       .hobby-list li { font-size: 0.69rem; padding: 4px 6px; }
       .profile-text, .tl-list { font-size: 0.77rem; }
       .tl-title { font-size: 0.82rem; }
-      .tl-date { font-size: 0.65rem; }
+      .tl-date, .role-chip { font-size: 0.64rem; }
       .tl-org, .record-meta, .pub-venue { font-size: 0.72rem; }
       .record { padding: 8px 11px; margin-bottom: 7px; }
       .record-title, .pub-title { font-size: 0.79rem; }
@@ -725,7 +745,7 @@
       .ref-card { padding: 9px 11px; font-size: 0.73rem; }
       .declaration { margin-top: 12px; padding-top: 9px; font-size: 0.71rem; }
 
-      .hero, .grid, .sidebar, .hero-phd, .hero-hod, .tag.lead, .tl-date, .bar > i, .record, .record.highlight, .ref-card, .btn-buy, .hobby-list li {
+      .hero, .grid, .sidebar, .hero-phd, .hero-hod, .tag.lead, .tl-date, .role-chip, .bar > i, .record, .record.highlight, .ref-card, .btn-buy, .hobby-list li {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -811,6 +831,27 @@
           "<strong>Faculty Development Programme (Jan 2024):</strong> Conducted a One-Week FDP on <em>\"Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques\"</em>."
         ]
       },
+
+      invitedLectures: [
+        {
+          title: "Subject Expert Session on Attainment Analysis for MSBTE and KPI Norms for MSBTE Monitoring",
+          institute: "Shri Shivajirao Deshmukh Institute of Technology, Red, Shirala",
+          role: "Invited Subject Expert"
+        },
+        {
+          title: "Expert Session on Attainment Engine and Attainment Analysis for MSBTE",
+          institute: "Dadasaheb Mokashi Polytechnic",
+          role: "Invited Resource Person"
+        }
+      ],
+
+      softwareDeveloped: [
+        {
+          title: "Attainment Engine — MSBTE Attainment Analysis Software",
+          role: "Developer",
+          desc: "Designed and developed a dedicated academic software application for automating Course Outcome (CO) / Program Outcome (PO) attainment analysis, KPI evaluation, and structured MSBTE institutional reporting."
+        }
+      ],
 
       education: [
         {
@@ -913,7 +954,7 @@
 
       declaration: {
         text: "I certify that the information provided in this CV is accurate and complete to the best of my knowledge. I authorize verification of the details provided and consent to background checks as necessary for employment consideration.",
-        date: "Date: 25th of January, 2026",
+        date: "Date: 24/12/2026",
         sign: "Shivam S. Dingane"
       }
     };
@@ -1025,6 +1066,32 @@
                 ${RESUME.experience.points.map(p => `<li>${p}</li>`).join("")}
               </ul>
             </div>
+          </section>
+
+          <section class="section">
+            <div class="section-header"><h2 class="section-title">Invited Expert Lectures</h2></div>
+            ${RESUME.invitedLectures.map(lec => `
+              <div class="record highlight">
+                <div class="record-top">
+                  <div class="record-title">${lec.title}</div>
+                  <span class="tl-date">${lec.role}</span>
+                </div>
+                <div class="record-meta">${lec.institute}</div>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="section">
+            <div class="section-header"><h2 class="section-title">Software Developed</h2></div>
+            ${RESUME.softwareDeveloped.map(sw => `
+              <div class="record highlight">
+                <div class="record-top">
+                  <div class="record-title">${sw.title}</div>
+                  <span class="role-chip">${sw.role}</span>
+                </div>
+                <div class="record-meta">${sw.desc}</div>
+              </div>
+            `).join("")}
           </section>
 
           <section class="section">
