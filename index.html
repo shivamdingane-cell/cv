@@ -18,6 +18,8 @@
       --orange-deep: #d94e0f;
       --orange-soft: #fff2eb;
       --orange-border: #ffd5bf;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
       --ink: #181b20;
       --body: #374151;
       --muted: #6b7280;
@@ -90,6 +92,11 @@
       border: none;
       transition: all 0.16s ease;
     }
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
     .btn-primary {
       background: var(--orange);
       color: #ffffff;
@@ -97,15 +104,17 @@
     .btn-primary:hover {
       background: var(--orange-deep);
     }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f3f4f6;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.14);
+      color: #e8fff0;
+      border: 1px solid rgba(37, 211, 102, 0.5);
     }
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.16);
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      border-color: var(--whatsapp-dark);
+      color: #ffffff;
     }
-    .btn-buy {
+    .btn-action {
       background: var(--orange);
       color: #ffffff;
       padding: 6px 16px;
@@ -113,7 +122,7 @@
       border-radius: 4px;
       flex-shrink: 0;
     }
-    .btn-buy:hover {
+    .btn-action:hover {
       background: var(--charcoal);
       color: #ffffff;
     }
@@ -461,7 +470,7 @@
     .tl-list li:last-child { margin-bottom: 0; }
     .tl-list strong { color: var(--ink); font-weight: 600; }
 
-    /* Cards for Lectures, Software, Patents, Books, Achievements */
+    /* Cards for Lectures, Patents, Books, Achievements */
     .record {
       padding: 11px 14px;
       border: 1px solid var(--border);
@@ -481,13 +490,6 @@
       align-items: center;
       gap: 16px;
     }
-    .record-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
     .record-title {
       font-size: 0.89rem;
       font-weight: 700;
@@ -499,18 +501,20 @@
       color: var(--muted);
       margin-top: 3px;
     }
-    .role-chip {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.67rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      background: var(--charcoal);
-      color: #ffffff;
+    .sw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .sw-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 3px;
-      border-left: 2px solid var(--orange);
-      white-space: nowrap;
+      background: #ffffff;
+      color: var(--charcoal);
+      border: 1px solid var(--orange-border);
     }
 
     /* Publications Filter & List */
@@ -736,16 +740,17 @@
       .hobby-list li { font-size: 0.69rem; padding: 4px 6px; }
       .profile-text, .tl-list { font-size: 0.77rem; }
       .tl-title { font-size: 0.82rem; }
-      .tl-date, .role-chip { font-size: 0.64rem; }
+      .tl-date { font-size: 0.64rem; }
       .tl-org, .record-meta, .pub-venue { font-size: 0.72rem; }
       .record { padding: 8px 11px; margin-bottom: 7px; }
       .record-title, .pub-title { font-size: 0.79rem; }
+      .sw-pill { font-size: 0.66rem; padding: 2px 6px; }
       .pub-entry { padding: 6px 0; }
       .ref-grid { gap: 10px; }
       .ref-card { padding: 9px 11px; font-size: 0.73rem; }
       .declaration { margin-top: 12px; padding-top: 9px; font-size: 0.71rem; }
 
-      .hero, .grid, .sidebar, .hero-phd, .hero-hod, .tag.lead, .tl-date, .role-chip, .bar > i, .record, .record.highlight, .ref-card, .btn-buy, .hobby-list li {
+      .hero, .grid, .sidebar, .hero-phd, .hero-hod, .tag.lead, .tl-date, .bar > i, .record, .record.highlight, .ref-card, .btn-action, .sw-pill, .hobby-list li {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -764,7 +769,10 @@
       <span>Shivam S. Dingane • CV</span>
     </div>
     <div class="topbar-actions">
-      <a class="btn btn-ghost" href="https://linktr.ee/shivamdingane" target="_blank" rel="noopener">Portfolio ↗</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/918329471518?text=Hello%20Prof.%20Shivam%20Dingane%2C%20I%20visited%20your%20online%20CV%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22.04 17.51 22.04 12S17.55 2 12.03 2zm5.82 14.21c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.08.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
+        Contact
+      </a>
       <button class="btn btn-primary" onclick="window.print()">Download / Print PDF</button>
     </div>
   </div>
@@ -834,22 +842,12 @@
 
       invitedLectures: [
         {
-          title: "Subject Expert Session on Attainment Analysis for MSBTE and KPI Norms for MSBTE Monitoring",
-          institute: "Shri Shivajirao Deshmukh Institute of Technology, Red, Shirala",
-          role: "Invited Subject Expert"
+          title: "Expert Session on Attainment Analysis for MSBTE and KPI Norms for MSBTE Monitoring",
+          institute: "Shri Shivajirao Deshmukh Institute of Technology, Red, Shirala"
         },
         {
-          title: "Expert Session on Attainment Engine and Attainment Analysis for MSBTE",
-          institute: "Dadasaheb Mokashi Polytechnic",
-          role: "Invited Resource Person"
-        }
-      ],
-
-      softwareDeveloped: [
-        {
-          title: "Attainment Engine — MSBTE Attainment Analysis Software",
-          role: "Developer",
-          desc: "Designed and developed a dedicated academic software application for automating Course Outcome (CO) / Program Outcome (PO) attainment analysis, KPI evaluation, and structured MSBTE institutional reporting."
+          title: "Expert Session on Attainment Engine and Analysis for MSBTE",
+          institute: "Dadasaheb Mokashi Polytechnic"
         }
       ],
 
@@ -929,6 +927,14 @@
       },
 
       achievements: [
+        {
+          highlight: true,
+          title: "Developed Academic & Engineering Softwares (Developer)",
+          meta: "Designed and developed specialized academic and educational software tools for MSBTE polytechnic institutes:",
+          pills: ["Attainment Engine", "Academic Manager", "Teaching Planner", "Result Analysis", "Virtual Labs"],
+          actionUrl: "https://engineeringscoops.in",
+          actionLabel: "Visit"
+        },
         {
           title: 'Best Project Award — "A Motorcycle Helmet According to Indian Perspective"',
           meta: "Spectrum 2K20 • AGTI's DACOE, Karad"
@@ -1069,27 +1075,11 @@
           </section>
 
           <section class="section">
-            <div class="section-header"><h2 class="section-title">Invited Expert Lectures</h2></div>
+            <div class="section-header"><h2 class="section-title">Invited Expert Lectures for Faculties</h2></div>
             ${RESUME.invitedLectures.map(lec => `
               <div class="record highlight">
-                <div class="record-top">
-                  <div class="record-title">${lec.title}</div>
-                  <span class="tl-date">${lec.role}</span>
-                </div>
+                <div class="record-title">${lec.title}</div>
                 <div class="record-meta">${lec.institute}</div>
-              </div>
-            `).join("")}
-          </section>
-
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Software Developed</h2></div>
-            ${RESUME.softwareDeveloped.map(sw => `
-              <div class="record highlight">
-                <div class="record-top">
-                  <div class="record-title">${sw.title}</div>
-                  <span class="role-chip">${sw.role}</span>
-                </div>
-                <div class="record-meta">${sw.desc}</div>
               </div>
             `).join("")}
           </section>
@@ -1126,7 +1116,7 @@
                   <div class="record-title">${b.title}</div>
                   <div class="record-meta">${b.meta}</div>
                 </div>
-                <a class="btn btn-buy" href="${b.buyUrl}" target="_blank" rel="noopener">Buy</a>
+                <a class="btn btn-action" href="${b.buyUrl}" target="_blank" rel="noopener">Buy</a>
               </div>
             `).join("")}
           </section>
@@ -1175,9 +1165,17 @@
           <section class="section">
             <div class="section-header"><h2 class="section-title">Achievements</h2></div>
             ${RESUME.achievements.map(a => `
-              <div class="record">
-                <div class="record-title">${a.title}</div>
-                <div class="record-meta">${a.meta}</div>
+              <div class="record ${a.highlight ? "highlight" : ""} ${a.actionUrl ? "record-flex" : ""}">
+                <div>
+                  <div class="record-title">${a.title}</div>
+                  <div class="record-meta">${a.meta}</div>
+                  ${a.pills ? `
+                    <div class="sw-pills">
+                      ${a.pills.map(p => `<span class="sw-pill">${p}</span>`).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+                ${a.actionUrl ? `<a class="btn btn-action" href="${a.actionUrl}" target="_blank" rel="noopener">${a.actionLabel}</a>` : ""}
               </div>
             `).join("")}
           </section>
