@@ -92,6 +92,10 @@
       border: none;
       transition: all 0.16s ease;
     }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
     .btn svg {
       width: 14px;
       height: 14px;
@@ -101,7 +105,7 @@
       background: var(--orange);
       color: #ffffff;
     }
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--orange-deep);
     }
     .btn-whatsapp {
@@ -618,11 +622,6 @@
       background: #eff6ff;
       border: 1px solid #bfdbfe;
     }
-    .status-pill.published {
-      color: #065f46;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-    }
     .pub-hidden { display: none; }
 
     /* References & Declaration */
@@ -790,14 +789,6 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .token-drawer {
-      display: none;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 10px;
-    }
-    .token-drawer.open { display: block; }
 
     .form-card {
       background: #f8fafc;
@@ -1078,21 +1069,16 @@
 
   <script>
     /* =========================================================================
-       ADMIN SETTINGS — Change your login password & GitHub repo details here
+       GOOGLE APPS SCRIPT BACKEND (Password stays hidden in your Google Account)
        ========================================================================= */
-    const ADMIN_PASSWORD = "shivam2026"; // <-- Change this to your preferred password
-    const GITHUB_CONFIG = {
-      owner: "shivamdingane-cell",
-      repo: "cv",
-      branch: "main",
-      path: "index.html"
-    };
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4lyyTV-OEIiTABukVCSIFW-tSM1ybwWqo8-31pHnANauHlHCf-_BbQKBjQPbIey1Y/exec";
+    const APPS_SCRIPT_DEPLOYMENT_ID = "AKfycbx4lyyTV-OEIiTABukVCSIFW-tSM1ybwWqo8-31pHnANauHlHCf-_BbQKBjQPbIey1Y";
 
-    const LOCAL_DATA_KEY = "cv_full_resume_v2";
-    const GITHUB_TOKEN_KEY = "cv_github_pat_v1";
-    const AUTH_SESSION_KEY = "cv_admin_logged_in";
+    const CACHE_DATA_KEY = "cv_cloud_cache_v4";
+    const DRAFT_DATA_KEY = "cv_unsaved_draft_v4";
+    const AUTH_PASS_SESSION_KEY = "cv_admin_pass_session";
 
-    /* RESUME_DATA_START */
+    /* Default Fallback CV Data (Displayed immediately while latest cloud data syncs) */
     const DEFAULT_RESUME = {
       "photoCandidates": [
         "./photo_2.jpg",
@@ -1366,35 +1352,54 @@
         "sign": "Shivam S. Dingane"
       }
     };
-    /* RESUME_DATA_END */
 
     /* ================= STATE & UTILITIES ================= */
     function deepClone(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
 
-    function loadResumeState() {
+    function normalizeResumeData(raw) {
+      const merged = Object.assign(deepClone(DEFAULT_RESUME), raw || {});
+      if (!Array.isArray(merged.photoCandidates) || !merged.photoCandidates.length) {
+        merged.photoCandidates = deepClone(DEFAULT_RESUME.photoCandidates);
+      }
+      if (!Array.isArray(merged.invitedLectures)) merged.invitedLectures = [];
+      if (!Array.isArray(merged.invitedLecturesStudents)) merged.invitedLecturesStudents = [];
+      if (!Array.isArray(merged.education)) merged.education = [];
+      if (!Array.isArray(merged.patents)) merged.patents = [];
+      if (!Array.isArray(merged.books)) merged.books = [];
+      if (!Array.isArray(merged.achievements)) merged.achievements = [];
+      if (!Array.isArray(merged.references)) merged.references = [];
+      if (!Array.isArray(merged.softwares)) merged.softwares = [];
+      if (!Array.isArray(merged.interpersonal)) merged.interpersonal = [];
+      if (!Array.isArray(merged.languages)) merged.languages = [];
+      if (!Array.isArray(merged.hobbies)) merged.hobbies = [];
+      if (!merged.publications) merged.publications = { journal: [], conference: [] };
+      if (!Array.isArray(merged.publications.journal)) merged.publications.journal = [];
+      if (!Array.isArray(merged.publications.conference)) merged.publications.conference = [];
+      if (!merged.experience) merged.experience = deepClone(DEFAULT_RESUME.experience);
+      if (!Array.isArray(merged.experience.points)) merged.experience.points = [];
+      if (!merged.declaration) merged.declaration = deepClone(DEFAULT_RESUME.declaration);
+      return merged;
+    }
+
+    function loadInitialState() {
       try {
-        const raw = localStorage.getItem(LOCAL_DATA_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const merged = Object.assign(deepClone(DEFAULT_RESUME), parsed);
-          if (!Array.isArray(merged.invitedLecturesStudents)) merged.invitedLecturesStudents = [];
-          if (!merged.publications) merged.publications = { journal: [], conference: [] };
-          if (!Array.isArray(merged.publications.journal)) merged.publications.journal = [];
-          if (!Array.isArray(merged.publications.conference)) merged.publications.conference = [];
-          return merged;
-        }
+        const draft = localStorage.getItem(DRAFT_DATA_KEY);
+        if (draft) return normalizeResumeData(JSON.parse(draft));
+      } catch (_) {}
+      try {
+        const cached = localStorage.getItem(CACHE_DATA_KEY);
+        if (cached) return normalizeResumeData(JSON.parse(cached));
       } catch (_) {}
       return deepClone(DEFAULT_RESUME);
     }
 
-    let cvData = loadResumeState();
+    let cvData = loadInitialState();
     let activePubFilter = "all";
     let activeAdminTab = "papers";
     let editCtx = null; // { section, index }
     let confirmDelKey = null;
-    let tokenDrawerOpen = false;
     let footerStatus = null; // { type, msg }
 
     function esc(str) {
@@ -1411,18 +1416,54 @@
         .replace(/&lt;(\/?)(strong|em|b|i)&gt;/gi, "<$1$2>");
     }
 
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = "";
-      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary);
+    /* ================= GOOGLE APPS SCRIPT API (CORS-SAFE) ================= */
+    async function fetchCloudCV() {
+      const url = `${APPS_SCRIPT_URL}?t=${Date.now()}`;
+      const res = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        credentials: "omit"
+      });
+      if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
+      const payload = await res.json();
+      if (!payload || payload.ok === false) {
+        throw new Error((payload && payload.error) || "Failed to load cloud data.");
+      }
+      return payload.data; // null if sheet has no saved rows yet
     }
 
-    function base64ToUtf8(b64) {
-      const binary = atob(b64.replace(/\n/g, ""));
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
+    /* Uses text/plain to bypass CORS OPTIONS preflight unsupported by Apps Script */
+    async function postCloudCV(bodyObj) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) throw new Error(`Server returned HTTP ${res.status}`);
+      const payload = await res.json();
+      if (!payload || payload.ok === false) {
+        throw new Error((payload && payload.error) || "Request failed.");
+      }
+      return payload;
+    }
+
+    async function syncFromCloudOnLoad() {
+      try {
+        const remote = await fetchCloudCV();
+        if (remote && typeof remote === "object") {
+          const normalized = normalizeResumeData(remote);
+          localStorage.setItem(CACHE_DATA_KEY, JSON.stringify(normalized));
+          /* Apply immediately unless admin has an unsaved local draft open */
+          if (!localStorage.getItem(DRAFT_DATA_KEY)) {
+            cvData = normalized;
+            renderCV();
+          }
+        }
+      } catch (err) {
+        console.warn("Cloud sync skipped (using cached/default CV):", err.message);
+      }
     }
 
     const ICONS = {
@@ -1777,6 +1818,7 @@
     }
 
     renderCV();
+    syncFromCloudOnLoad();
 
     /* ================= ADMIN PANEL ENGINE ================= */
     const modalBackdrop = document.getElementById("admin-modal");
@@ -1798,8 +1840,12 @@
       { id: "profile", label: "Profile & Date" }
     ];
 
+    function getSessionPass() {
+      return sessionStorage.getItem(AUTH_PASS_SESSION_KEY) || "";
+    }
+
     function isLoggedIn() {
-      return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
+      return Boolean(getSessionPass());
     }
 
     function updateLockIcon() {
@@ -1808,9 +1854,9 @@
     }
 
     function saveDraft(msg) {
-      localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(cvData));
+      localStorage.setItem(DRAFT_DATA_KEY, JSON.stringify(cvData));
       renderCV();
-      footerStatus = { type: "ok", msg: msg || "Saved locally. Click 'Publish Live' to update online." };
+      footerStatus = { type: "info", msg: msg || "Edited locally. Click 'Publish Live' to save online." };
     }
 
     function openAdminModal() {
@@ -1841,35 +1887,47 @@
       modalBody.innerHTML = `
         <form id="login-form" class="form-card">
           <div class="field">
-            <label for="admin-pass">Enter Password</label>
-            <input type="password" id="admin-pass" placeholder="Enter admin password" autocomplete="current-password" required />
+            <label for="admin-pass">Enter Admin Password</label>
+            <input type="password" id="admin-pass" placeholder="Enter password set in Google Apps Script" autocomplete="current-password" required />
           </div>
           <div id="login-status" class="status-msg" style="margin-bottom:10px;"></div>
           <div class="form-row">
-            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="submit" class="btn btn-primary" id="login-submit-btn">Login</button>
           </div>
+          <p class="help-note" style="margin-top:8px;">Works from any computer or mobile device — no token needed. Your password is verified securely by your Google Apps Script.</p>
         </form>
       `;
       const input = document.getElementById("admin-pass");
       setTimeout(() => input.focus(), 50);
 
-      document.getElementById("login-form").addEventListener("submit", e => {
+      document.getElementById("login-form").addEventListener("submit", async e => {
         e.preventDefault();
-        if (input.value === ADMIN_PASSWORD) {
-          sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-          footerStatus = null;
+        const pass = input.value;
+        const btn = document.getElementById("login-submit-btn");
+        const st = document.getElementById("login-status");
+
+        btn.disabled = true;
+        btn.textContent = "Verifying...";
+        st.className = "status-msg info";
+        st.textContent = "Checking password with Google Apps Script...";
+
+        try {
+          await postCloudCV({ action: "login", password: pass });
+          sessionStorage.setItem(AUTH_PASS_SESSION_KEY, pass);
+          footerStatus = { type: "ok", msg: "Logged in. Edit any section and click 'Publish Live' when ready." };
           updateLockIcon();
           renderAdminShell();
-        } else {
-          const st = document.getElementById("login-status");
+        } catch (err) {
           st.className = "status-msg err";
-          st.textContent = "Incorrect password. Please try again.";
+          st.textContent = err.message || "Incorrect password or connection failed.";
           input.select();
+          btn.disabled = false;
+          btn.textContent = "Login";
         }
       });
     }
 
-    /* Helper for item action buttons with explicit 2-step delete confirmation */
+    /* 2-step delete confirmation for every item */
     function renderItemActions(section, idx, len) {
       const delKey = `${section}:${idx}`;
       const isConfirming = confirmDelKey === delKey;
@@ -1929,63 +1987,52 @@
     }
 
     function renderAdminFooter() {
-      const savedToken = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
-      const hasDraft = !!localStorage.getItem(LOCAL_DATA_KEY);
+      const hasDraft = Boolean(localStorage.getItem(DRAFT_DATA_KEY));
 
       modalFoot.innerHTML = `
         ${footerStatus ? `<div class="status-msg ${footerStatus.type}" style="display:block;">${esc(footerStatus.msg)}</div>` : ""}
-        <div class="token-drawer ${tokenDrawerOpen ? "open" : ""}" id="token-drawer">
-          <div class="field" style="margin-bottom:6px;">
-            <label for="gh-token-input">GitHub Fine-Grained Token (Saved only on this device)</label>
-            <input type="password" id="gh-token-input" value="${esc(savedToken)}" placeholder="github_pat_... (Contents: Read & Write on cv repo)" />
-          </div>
-          <div class="help-note">Saved locally in this browser only — never pushed to GitHub.</div>
-        </div>
         <div class="foot-row">
           <div class="foot-group">
-            <button type="button" class="btn btn-primary" id="publish-live-btn">Publish Live to GitHub</button>
-            <button type="button" class="btn btn-soft" id="toggle-token-btn">${savedToken ? "Token ✓" : "Set Token"}</button>
-            ${hasDraft ? `<button type="button" class="btn btn-soft" id="reset-live-btn">Reset Draft</button>` : ""}
+            <button type="button" class="btn btn-primary" id="publish-live-btn">Publish Live</button>
+            <button type="button" class="btn btn-soft" id="sync-cloud-btn">${hasDraft ? "Discard Draft & Sync" : "Sync Latest"}</button>
           </div>
           <button type="button" class="btn btn-soft" id="logout-btn">Logout</button>
         </div>
       `;
 
-      document.getElementById("toggle-token-btn").addEventListener("click", () => {
-        tokenDrawerOpen = !tokenDrawerOpen;
-        renderAdminFooter();
-        if (tokenDrawerOpen) {
-          const inp = document.getElementById("gh-token-input");
-          if (inp) inp.focus();
+      document.getElementById("publish-live-btn").addEventListener("click", publishLiveToCloud);
+
+      document.getElementById("sync-cloud-btn").addEventListener("click", async () => {
+        if (hasDraft && !confirm("Discard your unpublished local edits and reload the latest live CV from Google Sheet?")) {
+          return;
+        }
+        const btn = document.getElementById("sync-cloud-btn");
+        btn.disabled = true;
+        btn.textContent = "Syncing...";
+        try {
+          const remote = await fetchCloudCV();
+          localStorage.removeItem(DRAFT_DATA_KEY);
+          if (remote && typeof remote === "object") {
+            cvData = normalizeResumeData(remote);
+            localStorage.setItem(CACHE_DATA_KEY, JSON.stringify(cvData));
+            footerStatus = { type: "ok", msg: "Synced latest live CV from Google Sheet." };
+          } else {
+            cvData = deepClone(DEFAULT_RESUME);
+            localStorage.removeItem(CACHE_DATA_KEY);
+            footerStatus = { type: "info", msg: "No cloud save yet — loaded default CV. Click 'Publish Live' to save your first version." };
+          }
+          editCtx = null;
+          confirmDelKey = null;
+          renderCV();
+          renderAdminShell();
+        } catch (err) {
+          footerStatus = { type: "err", msg: `Sync failed: ${err.message}` };
+          renderAdminFooter();
         }
       });
 
-      const tokInp = document.getElementById("gh-token-input");
-      if (tokInp) {
-        tokInp.addEventListener("change", () => {
-          localStorage.setItem(GITHUB_TOKEN_KEY, tokInp.value.trim());
-        });
-      }
-
-      document.getElementById("publish-live-btn").addEventListener("click", publishLiveToGitHub);
-
-      const resetBtn = document.getElementById("reset-live-btn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-          if (confirm("Discard unpublished local drafts and reload the live CV file?")) {
-            localStorage.removeItem(LOCAL_DATA_KEY);
-            cvData = deepClone(DEFAULT_RESUME);
-            editCtx = null;
-            confirmDelKey = null;
-            renderCV();
-            footerStatus = { type: "info", msg: "Reset to the live file's data." };
-            renderAdminShell();
-          }
-        });
-      }
-
       document.getElementById("logout-btn").addEventListener("click", () => {
-        sessionStorage.removeItem(AUTH_SESSION_KEY);
+        sessionStorage.removeItem(AUTH_PASS_SESSION_KEY);
         editCtx = null;
         confirmDelKey = null;
         updateLockIcon();
@@ -2022,15 +2069,15 @@
             list.splice(idx, 1);
             if (editCtx && editCtx.section === sec && editCtx.index === idx) editCtx = null;
             confirmDelKey = null;
-            saveDraft("Item deleted locally. Click 'Publish Live to GitHub' to update online.");
+            saveDraft("Item deleted locally. Click 'Publish Live' to update online.");
             renderAdminShell();
           } else if (act === "up" && idx > 0) {
             [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
-            saveDraft("Order updated locally.");
+            saveDraft("Order updated locally. Click 'Publish Live' to save.");
             renderAdminShell();
           } else if (act === "down" && idx < list.length - 1) {
             [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
-            saveDraft("Order updated locally.");
+            saveDraft("Order updated locally. Click 'Publish Live' to save.");
             renderAdminShell();
           }
         });
@@ -2045,7 +2092,7 @@
     }
 
     function renderAdminTabContent() {
-      /* 1. JOURNAL PAPERS (Published / Under Review / Submitted) */
+      /* 1. JOURNAL PAPERS (Submitted / Under Review / Published) */
       if (activeAdminTab === "papers") {
         const list = cvData.publications.journal;
         const editing = editCtx && editCtx.section === "journal" ? list[editCtx.index] : null;
@@ -2105,10 +2152,10 @@
           if (editing) {
             list[editCtx.index] = item;
             editCtx = null;
-            saveDraft("Journal paper updated locally.");
+            saveDraft("Journal paper updated locally. Click 'Publish Live' to save online.");
           } else {
             list.unshift(item);
-            saveDraft("Journal paper added locally.");
+            saveDraft("Journal paper added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2176,10 +2223,10 @@
           if (editing) {
             list[editCtx.index] = item;
             editCtx = null;
-            saveDraft("Conference paper updated locally.");
+            saveDraft("Conference paper updated locally. Click 'Publish Live' to save online.");
           } else {
             list.unshift(item);
-            saveDraft("Conference paper added locally.");
+            saveDraft("Conference paper added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2239,10 +2286,10 @@
           if (editing) {
             list[editCtx.index] = item;
             editCtx = null;
-            saveDraft("Book updated locally.");
+            saveDraft("Book updated locally. Click 'Publish Live' to save online.");
           } else {
             list.unshift(item);
-            saveDraft("Book added locally.");
+            saveDraft("Book added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2297,10 +2344,10 @@
           if (editing) {
             list[editCtx.index] = item;
             editCtx = null;
-            saveDraft("Patent updated locally.");
+            saveDraft("Patent updated locally. Click 'Publish Live' to save online.");
           } else {
             list.unshift(item);
-            saveDraft("Patent added locally.");
+            saveDraft("Patent added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2391,10 +2438,10 @@
               getListBySection(sec).unshift(item);
             }
             editCtx = null;
-            saveDraft("Lecture updated locally.");
+            saveDraft("Lecture updated locally. Click 'Publish Live' to save online.");
           } else {
             getListBySection(sec).unshift(item);
-            saveDraft("Lecture added locally.");
+            saveDraft("Lecture added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2463,21 +2510,22 @@
         document.getElementById("ach-form").addEventListener("submit", e => {
           e.preventDefault();
           const pillsRaw = document.getElementById("a-pills").value.trim();
+          const urlVal = document.getElementById("a-url").value.trim();
           const item = {
             highlight: document.getElementById("a-hl").checked,
             title: document.getElementById("a-title").value.trim(),
             meta: document.getElementById("a-meta").value.trim(),
             pills: pillsRaw ? pillsRaw.split(",").map(s => s.trim()).filter(Boolean) : [],
-            actionUrl: document.getElementById("a-url").value.trim(),
-            actionLabel: document.getElementById("a-label").value.trim() || (document.getElementById("a-url").value.trim() ? "Visit" : "")
+            actionUrl: urlVal,
+            actionLabel: document.getElementById("a-label").value.trim() || (urlVal ? "Visit" : "")
           };
           if (editing) {
             list[editCtx.index] = item;
             editCtx = null;
-            saveDraft("Achievement updated locally.");
+            saveDraft("Achievement updated locally. Click 'Publish Live' to save online.");
           } else {
             list.unshift(item);
-            saveDraft("Achievement added locally.");
+            saveDraft("Achievement added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2568,7 +2616,7 @@
             period: document.getElementById("ex-period").value.trim(),
             points: document.getElementById("ex-points").value.split("\n").map(s => s.trim()).filter(Boolean)
           };
-          saveDraft("Experience updated locally.");
+          saveDraft("Experience updated locally. Click 'Publish Live' to save online.");
           renderAdminShell();
         });
 
@@ -2583,10 +2631,10 @@
           if (editingEdu) {
             eduList[editCtx.index] = item;
             editCtx = null;
-            saveDraft("Education entry updated locally.");
+            saveDraft("Education entry updated locally. Click 'Publish Live' to save online.");
           } else {
             eduList.unshift(item);
-            saveDraft("Education entry added locally.");
+            saveDraft("Education entry added locally. Click 'Publish Live' to save online.");
           }
           renderAdminShell();
         });
@@ -2748,8 +2796,8 @@
         document.getElementById("sw-form").addEventListener("submit", e => {
           e.preventDefault();
           const item = { name: document.getElementById("sw-name").value.trim(), lead: document.getElementById("sw-lead").checked };
-          if (edSw) { swList[editCtx.index] = item; editCtx = null; saveDraft("Software updated."); }
-          else { swList.push(item); saveDraft("Software added."); }
+          if (edSw) { swList[editCtx.index] = item; editCtx = null; saveDraft("Software updated locally."); }
+          else { swList.push(item); saveDraft("Software added locally."); }
           renderAdminShell();
         });
         document.getElementById("ref-form").addEventListener("submit", e => {
@@ -2759,28 +2807,28 @@
             role: document.getElementById("rf-role").value.trim(),
             email: document.getElementById("rf-email").value.trim()
           };
-          if (edRef) { refList[editCtx.index] = item; editCtx = null; saveDraft("Reference updated."); }
-          else { refList.push(item); saveDraft("Reference added."); }
+          if (edRef) { refList[editCtx.index] = item; editCtx = null; saveDraft("Reference updated locally."); }
+          else { refList.push(item); saveDraft("Reference added locally."); }
           renderAdminShell();
         });
         document.getElementById("sk-form").addEventListener("submit", e => {
           e.preventDefault();
           const item = { name: document.getElementById("sk-name").value.trim(), rating: parseFloat(document.getElementById("sk-rat").value) || 4.5 };
-          if (edSk) { skList[editCtx.index] = item; editCtx = null; saveDraft("Skill updated."); }
-          else { skList.push(item); saveDraft("Skill added."); }
+          if (edSk) { skList[editCtx.index] = item; editCtx = null; saveDraft("Skill updated locally."); }
+          else { skList.push(item); saveDraft("Skill added locally."); }
           renderAdminShell();
         });
         document.getElementById("lg-form").addEventListener("submit", e => {
           e.preventDefault();
           const item = { name: document.getElementById("lg-name").value.trim(), pct: parseInt(document.getElementById("lg-pct").value, 10) || 90 };
-          if (edLg) { lgList[editCtx.index] = item; editCtx = null; saveDraft("Language updated."); }
-          else { lgList.push(item); saveDraft("Language added."); }
+          if (edLg) { lgList[editCtx.index] = item; editCtx = null; saveDraft("Language updated locally."); }
+          else { lgList.push(item); saveDraft("Language added locally."); }
           renderAdminShell();
         });
         document.getElementById("hb-form").addEventListener("submit", e => {
           e.preventDefault();
           cvData.hobbies = document.getElementById("hb-input").value.split(",").map(s => s.trim()).filter(Boolean);
-          saveDraft("Hobbies updated.");
+          saveDraft("Hobbies updated locally.");
           renderAdminShell();
         });
         bindListActions();
@@ -2876,27 +2924,20 @@
             date: document.getElementById("pr-date").value.trim(),
             sign: document.getElementById("pr-sign").value.trim()
           };
-          saveDraft("Profile & declaration updated locally.");
+          saveDraft("Profile & declaration updated locally. Click 'Publish Live' to save online.");
           renderAdminShell();
         });
       }
     }
 
-    async function publishLiveToGitHub() {
-      const tokenInp = document.getElementById("gh-token-input");
-      const token = (tokenInp ? tokenInp.value.trim() : "") || (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
-
-      if (!token) {
-        tokenDrawerOpen = true;
-        footerStatus = { type: "err", msg: "Paste your GitHub Fine-Grained Token below first to publish live." };
-        renderAdminFooter();
-        const inp = document.getElementById("gh-token-input");
-        if (inp) inp.focus();
+    async function publishLiveToCloud() {
+      const pass = getSessionPass();
+      if (!pass) {
+        renderLoginView();
         return;
       }
 
-      localStorage.setItem(GITHUB_TOKEN_KEY, token);
-      footerStatus = { type: "info", msg: "Publishing all CV changes to GitHub..." };
+      footerStatus = { type: "info", msg: "Saving live CV to your Google Sheet..." };
       renderAdminFooter();
 
       const btn = document.getElementById("publish-live-btn");
@@ -2906,59 +2947,17 @@
       }
 
       try {
-        const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
-        const getRes = await fetch(`${apiUrl}?ref=${GITHUB_CONFIG.branch}`, {
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json"
-          }
+        const result = await postCloudCV({
+          action: "save",
+          password: pass,
+          data: cvData
         });
-        if (!getRes.ok) {
-          const errData = await getRes.json().catch(() => ({}));
-          throw new Error(errData.message || `GitHub fetch failed (${getRes.status})`);
-        }
-        const fileData = await getRes.json();
-        const currentHtml = base64ToUtf8(fileData.content);
-
-        const startMarker = "/* RESUME_" + "DATA_START */";
-        const endMarker = "/* RESUME_" + "DATA_END */";
-        const sIdx = currentHtml.indexOf(startMarker);
-        const eIdx = currentHtml.indexOf(endMarker);
-        if (sIdx === -1 || eIdx === -1) {
-          throw new Error("Could not locate RESUME_DATA markers in index.html.");
-        }
-
-        const formattedJson = JSON.stringify(cvData, null, 2)
-          .split("\n")
-          .map((line, i) => (i === 0 ? line : "    " + line))
-          .join("\n");
-
-        const replacement = `${startMarker}\n    const DEFAULT_RESUME = ${formattedJson};\n    ${endMarker}`;
-        const updatedHtml = currentHtml.slice(0, sIdx) + replacement + currentHtml.slice(eIdx + endMarker.length);
-
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            message: "Update CV via Admin Editor",
-            content: utf8ToBase64(updatedHtml),
-            sha: fileData.sha,
-            branch: GITHUB_CONFIG.branch
-          })
-        });
-
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `GitHub commit failed (${putRes.status})`);
-        }
-
-        localStorage.removeItem(LOCAL_DATA_KEY);
-        tokenDrawerOpen = false;
-        footerStatus = { type: "ok", msg: "Published live to GitHub! Your CV will update worldwide in ~30–60 seconds." };
+        localStorage.removeItem(DRAFT_DATA_KEY);
+        localStorage.setItem(CACHE_DATA_KEY, JSON.stringify(cvData));
+        footerStatus = {
+          type: "ok",
+          msg: `Published live! Saved to Google Sheet${result.updatedAt ? ` (${result.updatedAt})` : ""} — updated instantly on all devices.`
+        };
         renderAdminFooter();
       } catch (err) {
         footerStatus = { type: "err", msg: `Publish failed: ${err.message}` };
