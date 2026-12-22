@@ -599,17 +599,29 @@
     .status-pill {
       display: inline-block;
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      color: var(--orange-deep);
-      background: var(--orange-soft);
-      border: 1px solid var(--orange-border);
       padding: 1px 7px;
       border-radius: 3px;
       margin-left: 6px;
       vertical-align: middle;
+    }
+    .status-pill.under-review {
+      color: var(--orange-deep);
+      background: var(--orange-soft);
+      border: 1px solid var(--orange-border);
+    }
+    .status-pill.submitted {
+      color: #1e3a8a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+    .status-pill.published {
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
     }
     .pub-hidden { display: none; }
 
@@ -670,36 +682,37 @@
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(10, 12, 16, 0.72);
+      background: rgba(10, 12, 16, 0.74);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: min(94vw, 720px);
-      max-height: 90vh;
+      width: min(96vw, 820px);
+      max-height: 92vh;
       background: #ffffff;
       border-radius: 8px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
       border-top: 4px solid var(--orange);
     }
     .modal-head {
       background: var(--charcoal);
       color: #ffffff;
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
     .modal-head h3 {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -708,78 +721,168 @@
       background: transparent;
       border: none;
       color: #cbd5e1;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       line-height: 1;
       cursor: pointer;
       padding: 2px 6px;
     }
     .modal-close:hover { color: var(--orange); }
+
+    .admin-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 14px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+      scrollbar-width: thin;
+    }
+    .admin-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .admin-tab:hover { background: #e2e8f0; }
+    .admin-tab.active {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-bottom: 2px solid var(--orange);
+    }
+
     .modal-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+      flex: 1;
     }
+    .modal-foot {
+      padding: 10px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .foot-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .foot-group {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .token-drawer {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px;
+    }
+    .token-drawer.open { display: block; }
+
     .form-card {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 14px;
+      padding: 13px;
     }
     .form-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--charcoal);
       margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .field { margin-bottom: 10px; }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .field { margin-bottom: 9px; }
     .field:last-child { margin-bottom: 0; }
     .field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--slate-dark);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .field input, .field select, .field textarea {
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--ink);
       background: #ffffff;
     }
-    .field textarea { resize: vertical; min-height: 60px; }
+    .field textarea { resize: vertical; min-height: 58px; }
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: none;
       border-color: var(--orange);
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate-dark);
+      cursor: pointer;
     }
     .form-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
+      margin-top: 8px;
     }
     .btn-dark { background: var(--charcoal); color: #ffffff; }
     .btn-dark:hover { background: var(--slate-dark); }
     .btn-soft { background: #e5e7eb; color: var(--charcoal); }
     .btn-soft:hover { background: #d1d5db; }
-    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 4px 8px; font-size: 0.68rem; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 4px 8px; font-size: 0.67rem; }
     .btn-danger:hover { background: #fecaca; }
-    .btn-mini { padding: 4px 8px; font-size: 0.68rem; }
+    .btn-danger-solid { background: #dc2626; color: #ffffff; padding: 4px 8px; font-size: 0.67rem; }
+    .btn-mini { padding: 4px 8px; font-size: 0.67rem; }
 
-    .admin-list { display: flex; flex-direction: column; gap: 8px; }
+    .admin-list { display: flex; flex-direction: column; gap: 7px; }
     .admin-item {
       border: 1px solid var(--border);
       border-left: 3px solid var(--orange);
       border-radius: 4px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       background: #ffffff;
       display: flex;
       justify-content: space-between;
@@ -789,26 +892,26 @@
     .admin-item-info { flex: 1; min-width: 0; }
     .admin-item-cat {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--orange-deep);
     }
-    .admin-item-title { font-size: 0.82rem; font-weight: 700; color: var(--charcoal); line-height: 1.35; }
-    .admin-item-venue { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .admin-item-title { font-size: 0.81rem; font-weight: 700; color: var(--charcoal); line-height: 1.35; }
+    .admin-item-venue { font-size: 0.73rem; color: var(--muted); margin-top: 2px; word-break: break-word; }
     .admin-item-btns { display: flex; gap: 4px; flex-wrap: wrap; flex-shrink: 0; }
 
     .status-msg {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 4px;
       display: none;
     }
     .status-msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .status-msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     .status-msg.info { display: block; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
-    .help-note { font-size: 0.73rem; color: var(--muted); line-height: 1.45; margin-top: 6px; }
+    .help-note { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
 
     /* Responsive Mobile (Screen ONLY — never affects A4 Print) */
     @media screen and (max-width: 800px) {
@@ -825,7 +928,7 @@
         padding: 24px 18px;
       }
       .main { padding: 24px 18px; }
-      .ref-grid { grid-template-columns: 1fr; }
+      .ref-grid, .field-grid { grid-template-columns: 1fr; }
       .record-flex { flex-direction: column; align-items: flex-start; }
       .topbar-brand span { display: none; }
       .admin-item { flex-direction: column; }
@@ -944,15 +1047,15 @@
   <div class="topbar">
     <div class="topbar-brand">
       <img src="./favicon.png" alt="Logo" onerror="this.style.display='none'" />
-      <span>Shivam S. Dingane • CV</span>
+      <span id="topbar-name">Shivam S. Dingane • CV</span>
     </div>
     <div class="topbar-actions">
-      <a class="btn btn-whatsapp" href="https://wa.me/918329471518?text=Hello%20Prof.%20Shivam%20Dingane%2C%20I%20visited%20your%20online%20CV%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
+      <a class="btn btn-whatsapp" id="wa-contact-btn" href="https://wa.me/918329471518?text=Hello%20Prof.%20Shivam%20Dingane%2C%20I%20visited%20your%20online%20CV%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.02 6.49 2.02 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22.04 17.51 22.04 12S17.55 2 12.03 2zm5.82 14.21c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.13.65-.08.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/></svg>
         Contact
       </a>
       <button class="btn btn-primary" onclick="window.print()">Download / Print PDF</button>
-      <button class="btn btn-lock" id="admin-trigger" title="Manage Publications (Admin Login)" aria-label="Admin Login">
+      <button class="btn btn-lock" id="admin-trigger" title="Edit CV (Admin Login)" aria-label="Admin Login">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </button>
     </div>
@@ -960,14 +1063,16 @@
 
   <article class="sheet" id="cv-root"></article>
 
-  <!-- Admin Login & Publications Editor Modal -->
+  <!-- Full-CV Admin Login & Editor Modal -->
   <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-head">
         <h3 id="modal-title">Admin Login</h3>
         <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
       </div>
+      <div class="admin-tabs" id="admin-tabs" style="display:none;"></div>
       <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot" style="display:none;"></div>
     </div>
   </div>
 
@@ -977,102 +1082,70 @@
        ========================================================================= */
     const ADMIN_PASSWORD = "shivam2026"; // <-- Change this to your preferred password
     const GITHUB_CONFIG = {
-      owner: "shivamdingane-cell",       // <-- Your GitHub username
-      repo: "cv",                        // <-- Your GitHub repository name
+      owner: "shivamdingane-cell",
+      repo: "cv",
       branch: "main",
       path: "index.html"
     };
 
-    const LOCAL_PUBS_KEY = "cv_publications_v1";
+    const LOCAL_DATA_KEY = "cv_full_resume_v2";
     const GITHUB_TOKEN_KEY = "cv_github_pat_v1";
     const AUTH_SESSION_KEY = "cv_admin_logged_in";
 
-    /* PUBS_DATA_START */
-    const DEFAULT_PUBLICATIONS = {
-      "journal": [
-        {
-          "title": "Harmonic Analysis of Deep Groove Ball Bearing with Multiple Surface-Defects Using Finite Element Method",
-          "venue": "Shivam Dingane • International Journal of Innovative Research in Technology (IJIRT) — UGC Approved Journal • Published: 13 Jan 2025 • Unique Paper ID: 172125"
-        },
-        {
-          "title": "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Defects on Same Surface Using Finite Element Technique",
-          "venue": "Dingane, S. S., & Desavale, R. G. (2024) • International Journal on Computational Engineering, Vol. 1, Issue 3, pp. 79–87"
-        },
-        {
-          "title": "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects",
-          "venue": "International Journal of Innovative Research in Technology (IJIRT)"
-        },
-        {
-          "title": "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials",
-          "venue": "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)"
-        }
+    /* RESUME_DATA_START */
+    const DEFAULT_RESUME = {
+      "photoCandidates": [
+        "./photo_2.jpg",
+        "./photo.jpg",
+        "./Photo.jpg",
+        "./photo_2.png",
+        "./photo.JPG",
+        "./photo.jpeg",
+        "./photo.png"
       ],
-      "conference": [
-        {
-          "title": "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique",
-          "venue": "International Conference on Advancements in Science, Technology and Management (ICASTM), 2024"
-        }
+      "name": "Shivam S. Dingane",
+      "degrees": "M.Tech (Design Engineering)  •  B.E. (Mechanical Engineering)",
+      "phdTitle": "PhD Mechanical Engineering (Pursuing)",
+      "roleBadge": "HOD — Mechanical Engineering",
+      "location": "A/P Atake, Karad, Maharashtra",
+      "email": "shivamdingane@gmail.com",
+      "phone": "+91 8329471518",
+      "whatsapp": "918329471518",
+      "linktree": "https://linktr.ee/shivamdingane",
+      "orcid": "0009-0009-8892-4825",
+      "profile": "A dedicated and passionate educator committed to fostering intellectual growth and academic excellence. Seeking a professorship position to leverage my expertise in Mechanical Engineering research, innovative teaching methodologies, and student mentorship—contributing meaningfully to scholarly research, engineering education, and institutional excellence.",
+      "softwares": [
+        { "name": "PTC Creo", "lead": true },
+        { "name": "ANSYS", "lead": true },
+        { "name": "LaTeX", "lead": true },
+        { "name": "AutoCAD", "lead": false },
+        { "name": "CATIA", "lead": false },
+        { "name": "MATLAB", "lead": false },
+        { "name": "Python", "lead": false },
+        { "name": "MS Word", "lead": false },
+        { "name": "MS Excel", "lead": false },
+        { "name": "MS PowerPoint", "lead": false },
+        { "name": "Photoshop", "lead": false },
+        { "name": "Illustrator", "lead": false },
+        { "name": "Google Workspace", "lead": false }
       ],
-      "underReview": [
-        {
-          "title": "A PRISMA-Guided Systematic Review of Hybrid Digital Twin Frameworks for Remaining Useful Life Prediction in Rolling-Element RotorBearing Systems",
-          "venue": "Engineering Research Express"
-        }
-      ]
-    };
-    /* PUBS_DATA_END */
-
-    const RESUME = {
-      /* Checks photo_2.jpg first, then photo.jpg & common variants */
-      photoCandidates: ["./photo_2.jpg", "./photo.jpg", "./Photo.jpg", "./photo_2.png", "./photo.JPG", "./photo.jpeg", "./photo.png"],
-      name: "Shivam S. Dingane",
-      degrees: "M.Tech (Design Engineering)  •  B.E. (Mechanical Engineering)",
-      phdTitle: "PhD Mechanical Engineering (Pursuing)",
-      roleBadge: "HOD — Mechanical Engineering",
-      location: "A/P Atake, Karad, Maharashtra",
-      email: "shivamdingane@gmail.com",
-      phone: "+91 8329471518",
-      linktree: "https://linktr.ee/shivamdingane",
-      orcid: "0009-0009-8892-4825",
-
-      profile: "A dedicated and passionate educator committed to fostering intellectual growth and academic excellence. Seeking a professorship position to leverage my expertise in Mechanical Engineering research, innovative teaching methodologies, and student mentorship—contributing meaningfully to scholarly research, engineering education, and institutional excellence.",
-
-      softwares: [
-        { name: "PTC Creo", lead: true },
-        { name: "ANSYS", lead: true },
-        { name: "LaTeX", lead: true },
-        { name: "AutoCAD" },
-        { name: "CATIA" },
-        { name: "MATLAB" },
-        { name: "Python" },
-        { name: "MS Word" },
-        { name: "MS Excel" },
-        { name: "MS PowerPoint" },
-        { name: "Photoshop" },
-        { name: "Illustrator" },
-        { name: "Google Workspace" }
+      "interpersonal": [
+        { "name": "Management", "rating": 4.5 },
+        { "name": "Leadership", "rating": 4.5 },
+        { "name": "Communication", "rating": 4.5 },
+        { "name": "Teamwork", "rating": 4.5 }
       ],
-
-      interpersonal: [
-        { name: "Management", rating: 4.5 },
-        { name: "Leadership", rating: 4.5 },
-        { name: "Communication", rating: 4.5 },
-        { name: "Teamwork", rating: 4.5 }
+      "languages": [
+        { "name": "English", "pct": 90 },
+        { "name": "Hindi", "pct": 85 },
+        { "name": "Marathi", "pct": 90 }
       ],
-
-      languages: [
-        { name: "English", pct: 90 },
-        { name: "Hindi", pct: 85 },
-        { name: "Marathi", pct: 90 }
-      ],
-
-      hobbies: ["Chess", "Coding", "Teaching", "Martial Arts"],
-
-      experience: {
-        role: "Head of Department — Mechanical Engineering",
-        org: "Smt. Premalatai Chavan Polytechnic, Karad",
-        period: "Since June 2022",
-        points: [
+      "hobbies": ["Chess", "Coding", "Teaching", "Martial Arts"],
+      "experience": {
+        "role": "Head of Department — Mechanical Engineering",
+        "org": "Smt. Premalatai Chavan Polytechnic, Karad",
+        "period": "Since June 2022",
+        "points": [
           "<strong>Departmental Leadership & Teaching:</strong> Leading Mechanical Engineering departmental administration, academic planning, curriculum execution, laboratory development, and student mentorship.",
           "<strong>Polytechnic Exam Controller (2023–2024):</strong> Appointed by Maharashtra State Board of Technical Education (MSBTE), Mumbai to oversee board examination conduction and compliance.",
           "<strong>Polytechnic Exam Officer Incharge (2023–2024):</strong> Managed institutional examination logistics, scheduling, and evaluation procedures for MSBTE, Mumbai.",
@@ -1081,131 +1154,180 @@
           "<strong>Faculty Development Programme (Jan 2024):</strong> Conducted a One-Week FDP on <em>\"Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques\"</em>."
         ]
       },
-
-      invitedLectures: [
+      "invitedLectures": [
         {
-          title: "Expert Session on Attainment Analysis for MSBTE and KPI Norms for MSBTE Monitoring",
-          institute: "Shri Shivajirao Deshmukh Institute of Technology, Red, Shirala"
+          "title": "Expert Session on Attainment Analysis for MSBTE and KPI Norms for MSBTE Monitoring",
+          "institute": "Shri Shivajirao Deshmukh Institute of Technology, Red, Shirala"
         },
         {
-          title: "Expert Session on Attainment Engine and Analysis for MSBTE",
-          institute: "Dadasaheb Mokashi Polytechnic"
+          "title": "Expert Session on Attainment Engine and Analysis for MSBTE",
+          "institute": "Dadasaheb Mokashi Polytechnic"
         }
       ],
-
-      education: [
+      "invitedLecturesStudents": [],
+      "education": [
         {
-          degree: "PhD Mechanical Engineering (Pursuing)",
-          inst: "Department of Mechanical Engineering",
-          year: "Pursuing",
-          details: "Research Focus: Machine Design, Ergonomics, Vibration, Product Design and Development."
+          "degree": "PhD Mechanical Engineering (Pursuing)",
+          "inst": "Department of Mechanical Engineering",
+          "year": "Pursuing",
+          "details": "Research Focus: Machine Design, Ergonomics, Vibration, Product Design and Development."
         },
         {
-          degree: "M.Tech in Design Engineering — CGPA: 8.31",
-          inst: "Rajarambapu Institute of Technology (RIT), Islampur",
-          year: "2024",
-          details: "Completed Master's degree in Design Engineering with First Class Distinction."
+          "degree": "M.Tech in Design Engineering — CGPA: 8.31",
+          "inst": "Rajarambapu Institute of Technology (RIT), Islampur",
+          "year": "2024",
+          "details": "Completed Master's degree in Design Engineering with First Class Distinction."
         },
         {
-          degree: "B.E. in Mechanical Engineering — 78.50%",
-          inst: "Mechanical Engineering",
-          year: "2020",
-          details: "Completed Bachelor's degree in Mechanical Engineering with First Class Distinction."
+          "degree": "B.E. in Mechanical Engineering — 78.50%",
+          "inst": "Mechanical Engineering",
+          "year": "2020",
+          "details": "Completed Bachelor's degree in Mechanical Engineering with First Class Distinction."
         },
         {
-          degree: "Diploma in Mechanical Engineering — 71.65%",
-          inst: "RSS's Karmaveer Bhaurao Patil (KBP) Polytechnic, Satara",
-          year: "2016",
-          details: "Completed Diploma in Mechanical Engineering with First Class."
+          "degree": "Diploma in Mechanical Engineering — 71.65%",
+          "inst": "RSS's Karmaveer Bhaurao Patil (KBP) Polytechnic, Satara",
+          "year": "2016",
+          "details": "Completed Diploma in Mechanical Engineering with First Class."
         },
         {
-          degree: "SSC — 74.80%",
-          inst: "Ideal English Medium School, Karad — MSBSHSE, Pune (Kolhapur Division)",
-          year: "2013",
-          details: "Completed Secondary School Certificate examination."
+          "degree": "SSC — 74.80%",
+          "inst": "Ideal English Medium School, Karad — MSBSHSE, Pune (Kolhapur Division)",
+          "year": "2013",
+          "details": "Completed Secondary School Certificate examination."
         }
       ],
-
-      patents: [
+      "patents": [
         {
-          title: 'Design Patent: "A Safety Helmet According to Indian Perspective"',
-          meta: "Accepted & Published • Journal No. 24/2020 • Date: 12/06/2020 — Office of the Controller General of Patents, Designs & Trade Marks, Government of India"
+          "title": "Design Patent: \"A Safety Helmet According to Indian Perspective\"",
+          "meta": "Accepted & Published • Journal No. 24/2020 • Date: 12/06/2020 — Office of the Controller General of Patents, Designs & Trade Marks, Government of India"
         }
       ],
-
-      books: [
+      "books": [
         {
-          title: "Fluid Mechanics and Machinery",
-          meta: "Published as Hard Copy (Print Edition) • Also available on Amazon Kindle & Google Play Books",
-          buyUrl: "https://store.pothi.com/book/shivam-s-dingane-fluid-mechanics-machinery/"
+          "title": "Fluid Mechanics and Machinery",
+          "meta": "Published as Hard Copy (Print Edition) • Also available on Amazon Kindle & Google Play Books",
+          "buyUrl": "https://store.pothi.com/book/shivam-s-dingane-fluid-mechanics-machinery/"
         }
       ],
-
-      achievements: [
+      "publications": {
+        "journal": [
+          {
+            "title": "Harmonic Analysis of Deep Groove Ball Bearing with Multiple Surface-Defects Using Finite Element Method",
+            "venue": "Shivam Dingane • International Journal of Innovative Research in Technology (IJIRT) — UGC Approved Journal • Published: 13 Jan 2025 • Unique Paper ID: 172125",
+            "status": "Published"
+          },
+          {
+            "title": "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Defects on Same Surface Using Finite Element Technique",
+            "venue": "Dingane, S. S., & Desavale, R. G. (2024) • International Journal on Computational Engineering, Vol. 1, Issue 3, pp. 79–87",
+            "status": "Published"
+          },
+          {
+            "title": "Comparative Study of Harmonic Response of Deep Groove Ball Bearing 6206 with Two and Three Surface-Defects",
+            "venue": "International Journal of Innovative Research in Technology (IJIRT)",
+            "status": "Published"
+          },
+          {
+            "title": "Mathematical Analysis of Vibration Suppression in Smart Structures Using Piezoelectric Materials",
+            "venue": "Journal of Research in Mechanical Engineering and Applied Mechanics (ISSN: 3107-4510)",
+            "status": "Published"
+          }
+        ],
+        "conference": [
+          {
+            "title": "Dynamic Analysis of Deep Groove Ball Bearing with Multiple Surface Defects using Finite Element Technique",
+            "venue": "International Conference on Advancements in Science, Technology and Management (ICASTM), 2024",
+            "status": "Published"
+          }
+        ]
+      },
+      "achievements": [
         {
-          highlight: true,
-          title: "Developed Academic & Engineering Softwares (Developer)",
-          meta: "Designed and developed specialized academic and educational software tools for MSBTE polytechnic institutes:",
-          pills: ["Attainment Engine", "Academic Manager", "Teaching Planner", "Result Analysis", "Virtual Labs"],
-          actionUrl: "https://engineeringscoops.in",
-          actionLabel: "Visit"
+          "highlight": true,
+          "title": "Developed Academic & Engineering Softwares (Developer)",
+          "meta": "Designed and developed specialized academic and educational software tools for MSBTE polytechnic institutes:",
+          "pills": ["Attainment Engine", "Academic Manager", "Teaching Planner", "Result Analysis", "Virtual Labs"],
+          "actionUrl": "https://engineeringscoops.in",
+          "actionLabel": "Visit"
         },
         {
-          title: 'Best Project Award — "A Motorcycle Helmet According to Indian Perspective"',
-          meta: "Spectrum 2K20 • AGTI's DACOE, Karad"
+          "highlight": false,
+          "title": "Best Project Award — \"A Motorcycle Helmet According to Indian Perspective\"",
+          "meta": "Spectrum 2K20 • AGTI's DACOE, Karad",
+          "pills": [],
+          "actionUrl": "",
+          "actionLabel": ""
         },
         {
-          title: "Conducted One-Week Faculty Development Training Programme (FDP)",
-          meta: 'Topic: "Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques" • January 2024'
+          "highlight": false,
+          "title": "Conducted One-Week Faculty Development Training Programme (FDP)",
+          "meta": "Topic: \"Research Methodology, Intellectual Property Rights & Entrepreneurship Techniques\" • January 2024",
+          "pills": [],
+          "actionUrl": "",
+          "actionLabel": ""
         }
       ],
-
-      references: [
+      "references": [
         {
-          name: "Dr. R. G. Desavale",
-          role: "Associate Professor, Mechanical Engineering Department, RIT, Rajaramnagar, Maharashtra",
-          email: "ramchandra.desavale@ritindia.edu"
+          "name": "Dr. R. G. Desavale",
+          "role": "Associate Professor, Mechanical Engineering Department, RIT, Rajaramnagar, Maharashtra",
+          "email": "ramchandra.desavale@ritindia.edu"
         },
         {
-          name: "Dr. S. S. Gawade",
-          role: "Professor & PG Convenor, Mechanical Engineering Department, RIT, Rajaramnagar, Maharashtra",
-          email: "sanjaykumar.gawade@ritindia.edu"
+          "name": "Dr. S. S. Gawade",
+          "role": "Professor & PG Convenor, Mechanical Engineering Department, RIT, Rajaramnagar, Maharashtra",
+          "email": "sanjaykumar.gawade@ritindia.edu"
         }
       ],
-
-      declaration: {
-        text: "I certify that the information provided in this CV is accurate and complete to the best of my knowledge. I authorize verification of the details provided and consent to background checks as necessary for employment consideration.",
-        date: "Date: 24/12/2026",
-        sign: "Shivam S. Dingane"
+      "declaration": {
+        "text": "I certify that the information provided in this CV is accurate and complete to the best of my knowledge. I authorize verification of the details provided and consent to background checks as necessary for employment consideration.",
+        "date": "Date: 24/12/2026",
+        "sign": "Shivam S. Dingane"
       }
     };
+    /* RESUME_DATA_END */
 
-    /* ================= STATE & HELPERS ================= */
-    function loadPublications() {
-      try {
-        const saved = localStorage.getItem(LOCAL_PUBS_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          return {
-            journal: Array.isArray(parsed.journal) ? parsed.journal : [],
-            conference: Array.isArray(parsed.conference) ? parsed.conference : [],
-            underReview: Array.isArray(parsed.underReview) ? parsed.underReview : []
-          };
-        }
-      } catch (_) {}
-      return JSON.parse(JSON.stringify(DEFAULT_PUBLICATIONS));
+    /* ================= STATE & UTILITIES ================= */
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
     }
 
-    let publicationsState = loadPublications();
+    function loadResumeState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DATA_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(deepClone(DEFAULT_RESUME), parsed);
+          if (!Array.isArray(merged.invitedLecturesStudents)) merged.invitedLecturesStudents = [];
+          if (!merged.publications) merged.publications = { journal: [], conference: [] };
+          if (!Array.isArray(merged.publications.journal)) merged.publications.journal = [];
+          if (!Array.isArray(merged.publications.conference)) merged.publications.conference = [];
+          return merged;
+        }
+      } catch (_) {}
+      return deepClone(DEFAULT_RESUME);
+    }
+
+    let cvData = loadResumeState();
     let activePubFilter = "all";
-    let editingTarget = null; // { cat, index } or null
+    let activeAdminTab = "papers";
+    let editCtx = null; // { section, index }
+    let confirmDelKey = null;
+    let tokenDrawerOpen = false;
+    let footerStatus = null; // { type, msg }
 
     function esc(str) {
-      return String(str || "")
+      return String(str == null ? "" : str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    /* Allows only <strong>, <em>, <b>, <i> inside experience bullets */
+    function safeInlineHtml(str) {
+      return esc(str)
+        .replace(/&lt;(\/?)(strong|em|b|i)&gt;/gi, "<$1$2>");
     }
 
     function utf8ToBase64(str) {
@@ -1231,10 +1353,11 @@
     };
 
     function renderStars(rating, idx) {
-      const full = Math.floor(rating);
-      const hasHalf = rating % 1 >= 0.5;
+      const r = Math.max(0, Math.min(5, Number(rating) || 0));
+      const full = Math.floor(r);
+      const hasHalf = r % 1 >= 0.5;
       const d = "M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z";
-      let out = `<span class="stars" aria-label="${rating} out of 5">`;
+      let out = `<span class="stars" aria-label="${r} out of 5">`;
       for (let i = 1; i <= 5; i++) {
         if (i <= full) {
           out += `<svg width="13" height="13" viewBox="0 0 24 24"><path d="${d}" fill="#f26522"/></svg>`;
@@ -1245,192 +1368,278 @@
           out += `<svg width="13" height="13" viewBox="0 0 24 24"><path d="${d}" fill="#d1d5db"/></svg>`;
         }
       }
-      out += `<span class="stars-val">${rating}</span></span>`;
+      out += `<span class="stars-val">${r}</span></span>`;
       return out;
     }
 
-    /* ================= RENDER CV ================= */
-    const initials = RESUME.name.split(" ").map(p => p[0]).slice(0, 2).join("");
+    function renderStatusBadge(status) {
+      const st = (status || "Published").trim();
+      if (st === "Under Review") return `<span class="status-pill under-review">Under Review</span>`;
+      if (st === "Submitted") return `<span class="status-pill submitted">Submitted</span>`;
+      return "";
+    }
 
-    document.getElementById("cv-root").innerHTML = `
-      <header class="hero">
-        <div class="portrait" id="portrait-box">
-          <img id="profile-photo" src="${RESUME.photoCandidates[0]}" alt="${RESUME.name}" />
-        </div>
-        <div>
-          <h1 class="hero-name">${RESUME.name}</h1>
-          <div class="hero-title-main">${RESUME.degrees}</div>
+    /* ================= RENDER COMPLETE CV ================= */
+    function renderCV() {
+      const d = cvData;
+      const initials = (d.name || "SD").split(" ").filter(Boolean).map(p => p[0]).slice(0, 2).join("");
+      const waDigits = String(d.whatsapp || d.phone || "918329471518").replace(/\D/g, "");
+      const linkLabel = (d.linktree || "").replace(/^https?:\/\//i, "");
+
+      document.title = `${d.name} — Curriculum Vitae`;
+      document.getElementById("topbar-name").textContent = `${d.name} • CV`;
+      document.getElementById("wa-contact-btn").href = `https://wa.me/${waDigits}?text=${encodeURIComponent(`Hello Prof. ${d.name}, I visited your online CV and would like to connect.`)}`;
+
+      document.getElementById("cv-root").innerHTML = `
+        <header class="hero">
+          <div class="portrait" id="portrait-box">
+            <img id="profile-photo" src="${esc((d.photoCandidates && d.photoCandidates[0]) || "./photo_2.jpg")}" alt="${esc(d.name)}" />
+          </div>
           <div>
-            <span class="hero-phd">${RESUME.phdTitle}</span>
-            <span class="hero-hod">${RESUME.roleBadge}</span>
-          </div>
-          <div class="hero-contacts">
-            <span class="contact-item">${ICONS.pin}${RESUME.location}</span>
-            <span class="contact-item">${ICONS.mail}<a href="mailto:${RESUME.email}">${RESUME.email}</a></span>
-            <span class="contact-item">${ICONS.phone}<a href="tel:${RESUME.phone.replace(/[^+\d]/g,'')}">${RESUME.phone}</a></span>
-            <span class="contact-item">${ICONS.link}<a href="${RESUME.linktree}" target="_blank" rel="noopener">linktr.ee/shivamdingane</a></span>
-            <span class="contact-item">${ICONS.orcid}<a href="https://orcid.org/${RESUME.orcid}" target="_blank" rel="noopener">ORCID: ${RESUME.orcid}</a></span>
-          </div>
-        </div>
-      </header>
-
-      <div class="grid">
-        <aside class="sidebar">
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Softwares</h2></div>
-            <div class="tag-list">
-              ${RESUME.softwares.map(s => `<span class="tag ${s.lead ? "lead" : ""}">${s.name}</span>`).join("")}
+            <h1 class="hero-name">${esc(d.name)}</h1>
+            <div class="hero-title-main">${esc(d.degrees)}</div>
+            <div>
+              ${d.phdTitle ? `<span class="hero-phd">${esc(d.phdTitle)}</span>` : ""}
+              ${d.roleBadge ? `<span class="hero-hod">${esc(d.roleBadge)}</span>` : ""}
             </div>
-          </section>
-
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Interpersonal Skills</h2></div>
-            ${RESUME.interpersonal.map((item, idx) => `
-              <div class="skill-row">
-                <span>${item.name}</span>
-                ${renderStars(item.rating, idx)}
-              </div>
-            `).join("")}
-          </section>
-
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Languages</h2></div>
-            ${RESUME.languages.map(l => `
-              <div class="lang-item">
-                <div class="lang-top"><span>${l.name}</span><span>${l.pct}%</span></div>
-                <div class="bar"><i style="width:${l.pct}%"></i></div>
-              </div>
-            `).join("")}
-          </section>
-
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Hobbies</h2></div>
-            <ul class="hobby-list">
-              ${RESUME.hobbies.map(h => `<li>${h}</li>`).join("")}
-            </ul>
-          </section>
-        </aside>
-
-        <main class="main">
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Profile</h2></div>
-            <p class="profile-text">${RESUME.profile}</p>
-          </section>
-
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Experience</h2></div>
-            <div class="timeline-block">
-              <div class="tl-head">
-                <div class="tl-title">${RESUME.experience.role}</div>
-                <span class="tl-date">${RESUME.experience.period}</span>
-              </div>
-              <div class="tl-org">${RESUME.experience.org}</div>
-              <ul class="tl-list">
-                ${RESUME.experience.points.map(p => `<li>${p}</li>`).join("")}
-              </ul>
+            <div class="hero-contacts">
+              ${d.location ? `<span class="contact-item">${ICONS.pin}${esc(d.location)}</span>` : ""}
+              ${d.email ? `<span class="contact-item">${ICONS.mail}<a href="mailto:${esc(d.email)}">${esc(d.email)}</a></span>` : ""}
+              ${d.phone ? `<span class="contact-item">${ICONS.phone}<a href="tel:${esc(d.phone.replace(/[^+\d]/g, ""))}">${esc(d.phone)}</a></span>` : ""}
+              ${d.linktree ? `<span class="contact-item">${ICONS.link}<a href="${esc(d.linktree)}" target="_blank" rel="noopener">${esc(linkLabel)}</a></span>` : ""}
+              ${d.orcid ? `<span class="contact-item">${ICONS.orcid}<a href="https://orcid.org/${esc(d.orcid)}" target="_blank" rel="noopener">ORCID: ${esc(d.orcid)}</a></span>` : ""}
             </div>
-          </section>
+          </div>
+        </header>
 
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Invited Expert Lectures for Faculties</h2></div>
-            ${RESUME.invitedLectures.map(lec => `
-              <div class="record highlight">
-                <div class="record-title">${lec.title}</div>
-                <div class="record-meta">${lec.institute}</div>
-              </div>
-            `).join("")}
-          </section>
-
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Education</h2></div>
-            ${RESUME.education.map(ed => `
-              <div class="timeline-block">
-                <div class="tl-head">
-                  <div class="tl-title">${ed.degree}</div>
-                  <span class="tl-date">${ed.year}</span>
+        <div class="grid">
+          <aside class="sidebar">
+            ${d.softwares && d.softwares.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Softwares</h2></div>
+                <div class="tag-list">
+                  ${d.softwares.map(s => `<span class="tag ${s.lead ? "lead" : ""}">${esc(s.name)}</span>`).join("")}
                 </div>
-                <div class="tl-org">${ed.inst}</div>
-                <div style="font-size:0.83rem; color:var(--body);">${ed.details}</div>
-              </div>
-            `).join("")}
-          </section>
+              </section>
+            ` : ""}
 
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Patents</h2></div>
-            ${RESUME.patents.map(p => `
-              <div class="record highlight">
-                <div class="record-title">${p.title}</div>
-                <div class="record-meta">${p.meta}</div>
-              </div>
-            `).join("")}
-          </section>
+            ${d.interpersonal && d.interpersonal.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Interpersonal Skills</h2></div>
+                ${d.interpersonal.map((item, idx) => `
+                  <div class="skill-row">
+                    <span>${esc(item.name)}</span>
+                    ${renderStars(item.rating, idx)}
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
 
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Books</h2></div>
-            ${RESUME.books.map(b => `
-              <div class="record highlight record-flex">
-                <div>
-                  <div class="record-title">${b.title}</div>
-                  <div class="record-meta">${b.meta}</div>
+            ${d.languages && d.languages.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Languages</h2></div>
+                ${d.languages.map(l => `
+                  <div class="lang-item">
+                    <div class="lang-top"><span>${esc(l.name)}</span><span>${Number(l.pct) || 0}%</span></div>
+                    <div class="bar"><i style="width:${Math.max(0, Math.min(100, Number(l.pct) || 0))}%"></i></div>
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
+
+            ${d.hobbies && d.hobbies.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Hobbies</h2></div>
+                <ul class="hobby-list">
+                  ${d.hobbies.map(h => `<li>${esc(h)}</li>`).join("")}
+                </ul>
+              </section>
+            ` : ""}
+          </aside>
+
+          <main class="main">
+            ${d.profile ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Profile</h2></div>
+                <p class="profile-text">${esc(d.profile)}</p>
+              </section>
+            ` : ""}
+
+            ${d.experience && d.experience.role ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Experience</h2></div>
+                <div class="timeline-block">
+                  <div class="tl-head">
+                    <div class="tl-title">${esc(d.experience.role)}</div>
+                    <span class="tl-date">${esc(d.experience.period)}</span>
+                  </div>
+                  <div class="tl-org">${esc(d.experience.org)}</div>
+                  <ul class="tl-list">
+                    ${(d.experience.points || []).map(p => `<li>${safeInlineHtml(p)}</li>`).join("")}
+                  </ul>
                 </div>
-                <a class="btn btn-action" href="${b.buyUrl}" target="_blank" rel="noopener">Buy</a>
-              </div>
-            `).join("")}
-          </section>
+              </section>
+            ` : ""}
 
-          <section class="section" id="publications-section"></section>
+            ${d.invitedLectures && d.invitedLectures.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Invited Expert Lectures for Faculties</h2></div>
+                ${d.invitedLectures.map(lec => `
+                  <div class="record highlight">
+                    <div class="record-title">${esc(lec.title)}</div>
+                    <div class="record-meta">${esc(lec.institute)}</div>
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
 
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">Achievements</h2></div>
-            ${RESUME.achievements.map(a => `
-              <div class="record ${a.highlight ? "highlight" : ""} ${a.actionUrl ? "record-flex" : ""}">
-                <div>
-                  <div class="record-title">${a.title}</div>
-                  <div class="record-meta">${a.meta}</div>
-                  ${a.pills ? `
-                    <div class="sw-pills">
-                      ${a.pills.map(p => `<span class="sw-pill">${p}</span>`).join("")}
+            ${d.invitedLecturesStudents && d.invitedLecturesStudents.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Invited Expert Lectures for Students</h2></div>
+                ${d.invitedLecturesStudents.map(lec => `
+                  <div class="record highlight">
+                    <div class="record-title">${esc(lec.title)}</div>
+                    <div class="record-meta">${esc(lec.institute)}</div>
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
+
+            ${d.education && d.education.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Education</h2></div>
+                ${d.education.map(ed => `
+                  <div class="timeline-block">
+                    <div class="tl-head">
+                      <div class="tl-title">${esc(ed.degree)}</div>
+                      <span class="tl-date">${esc(ed.year)}</span>
                     </div>
-                  ` : ""}
-                </div>
-                ${a.actionUrl ? `<a class="btn btn-action" href="${a.actionUrl}" target="_blank" rel="noopener">${a.actionLabel}</a>` : ""}
-              </div>
-            `).join("")}
-          </section>
+                    <div class="tl-org">${esc(ed.inst)}</div>
+                    ${ed.details ? `<div style="font-size:0.83rem; color:var(--body);">${esc(ed.details)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
 
-          <section class="section">
-            <div class="section-header"><h2 class="section-title">References</h2></div>
-            <div class="ref-grid">
-              ${RESUME.references.map(r => `
-                <div class="ref-card">
-                  <strong>${r.name}</strong>
-                  <span class="ref-role">${r.role}</span>
-                  <a href="mailto:${r.email}">${r.email}</a>
-                </div>
-              `).join("")}
-            </div>
+            ${d.patents && d.patents.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Patents</h2></div>
+                ${d.patents.map(p => `
+                  <div class="record highlight">
+                    <div class="record-title">${esc(p.title)}</div>
+                    <div class="record-meta">${esc(p.meta)}</div>
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
 
-            <div class="declaration">
-              <p>${RESUME.declaration.text}</p>
-              <div class="decl-meta">
-                <span>${RESUME.declaration.date}</span>
-                <span>Signature: ${RESUME.declaration.sign}</span>
-              </div>
-            </div>
-          </section>
-        </main>
-      </div>
-    `;
+            ${d.books && d.books.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Books</h2></div>
+                ${d.books.map(b => `
+                  <div class="record highlight ${b.buyUrl ? "record-flex" : ""}">
+                    <div>
+                      <div class="record-title">${esc(b.title)}</div>
+                      <div class="record-meta">${esc(b.meta)}</div>
+                    </div>
+                    ${b.buyUrl ? `<a class="btn btn-action" href="${esc(b.buyUrl)}" target="_blank" rel="noopener">Buy</a>` : ""}
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
+
+            <section class="section" id="publications-section"></section>
+
+            ${d.achievements && d.achievements.length ? `
+              <section class="section">
+                <div class="section-header"><h2 class="section-title">Achievements</h2></div>
+                ${d.achievements.map(a => `
+                  <div class="record ${a.highlight ? "highlight" : ""} ${a.actionUrl ? "record-flex" : ""}">
+                    <div>
+                      <div class="record-title">${esc(a.title)}</div>
+                      <div class="record-meta">${esc(a.meta)}</div>
+                      ${a.pills && a.pills.length ? `
+                        <div class="sw-pills">
+                          ${a.pills.map(p => `<span class="sw-pill">${esc(p)}</span>`).join("")}
+                        </div>
+                      ` : ""}
+                    </div>
+                    ${a.actionUrl ? `<a class="btn btn-action" href="${esc(a.actionUrl)}" target="_blank" rel="noopener">${esc(a.actionLabel || "Visit")}</a>` : ""}
+                  </div>
+                `).join("")}
+              </section>
+            ` : ""}
+
+            <section class="section">
+              ${d.references && d.references.length ? `
+                <div class="section-header"><h2 class="section-title">References</h2></div>
+                <div class="ref-grid">
+                  ${d.references.map(r => `
+                    <div class="ref-card">
+                      <strong>${esc(r.name)}</strong>
+                      <span class="ref-role">${esc(r.role)}</span>
+                      ${r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+
+              ${d.declaration ? `
+                <div class="declaration">
+                  <p>${esc(d.declaration.text)}</p>
+                  <div class="decl-meta">
+                    <span>${esc(d.declaration.date)}</span>
+                    <span>Signature: ${esc(d.declaration.sign)}</span>
+                  </div>
+                </div>
+              ` : ""}
+            </section>
+          </main>
+        </div>
+      `;
+
+      renderPublications();
+
+      /* Attach automatic photo fallback */
+      const candidates = (d.photoCandidates && d.photoCandidates.length) ? d.photoCandidates : ["./photo_2.jpg", "./photo.jpg"];
+      let photoIdx = 0;
+      const photoEl = document.getElementById("profile-photo");
+      if (photoEl) {
+        photoEl.addEventListener("error", () => {
+          photoIdx++;
+          if (photoIdx < candidates.length) {
+            photoEl.src = candidates[photoIdx];
+          } else {
+            photoEl.style.display = "none";
+            document.getElementById("portrait-box").textContent = initials;
+          }
+        });
+      }
+    }
 
     function renderPublications() {
-      const jList = publicationsState.journal || [];
-      const cList = publicationsState.conference || [];
-      const uList = publicationsState.underReview || [];
-      const total = jList.length + cList.length + uList.length;
+      const jList = (cvData.publications && cvData.publications.journal) || [];
+      const cList = (cvData.publications && cvData.publications.conference) || [];
+      const total = jList.length + cList.length;
 
-      if (activePubFilter === "underReview" && uList.length === 0) activePubFilter = "all";
+      const underReviewCount = [...jList, ...cList].filter(p => p.status === "Under Review").length;
+      const submittedCount = [...jList, ...cList].filter(p => p.status === "Submitted").length;
+
+      if (activePubFilter === "underReview" && underReviewCount === 0) activePubFilter = "all";
+      if (activePubFilter === "submitted" && submittedCount === 0) activePubFilter = "all";
 
       const container = document.getElementById("publications-section");
+      if (!container) return;
+
+      const filterPaper = p => {
+        if (activePubFilter === "underReview") return p.status === "Under Review";
+        if (activePubFilter === "submitted") return p.status === "Submitted";
+        return true;
+      };
+
+      const filteredJ = activePubFilter === "conference" ? [] : jList.filter(filterPaper);
+      const filteredC = activePubFilter === "journal" ? [] : cList.filter(filterPaper);
+
       container.innerHTML = `
         <div class="section-header">
           <h2 class="section-title">Publications</h2>
@@ -1438,19 +1647,20 @@
             <button class="pub-btn ${activePubFilter === "all" ? "active" : ""}" data-filter="all">All (${total})</button>
             <button class="pub-btn ${activePubFilter === "journal" ? "active" : ""}" data-filter="journal">Journal (${jList.length})</button>
             <button class="pub-btn ${activePubFilter === "conference" ? "active" : ""}" data-filter="conference">Conference (${cList.length})</button>
-            ${uList.length > 0 ? `<button class="pub-btn ${activePubFilter === "underReview" ? "active" : ""}" data-filter="underReview">Under Review (${uList.length})</button>` : ""}
+            ${underReviewCount > 0 ? `<button class="pub-btn ${activePubFilter === "underReview" ? "active" : ""}" data-filter="underReview">Under Review (${underReviewCount})</button>` : ""}
+            ${submittedCount > 0 ? `<button class="pub-btn ${activePubFilter === "submitted" ? "active" : ""}" data-filter="submitted">Submitted (${submittedCount})</button>` : ""}
           </div>
         </div>
 
         ${jList.length > 0 ? `
-          <div id="pub-journal" class="${activePubFilter !== "all" && activePubFilter !== "journal" ? "pub-hidden" : ""}">
+          <div class="${filteredJ.length === 0 ? "pub-hidden" : ""}">
             <div class="pub-subhead">Journal Papers (${jList.length})</div>
             <ol class="pub-list">
               ${jList.map((j, i) => `
-                <li class="pub-entry">
+                <li class="pub-entry ${!filterPaper(j) ? "pub-hidden" : ""}">
                   <span class="pub-num">${String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <div class="pub-title">${esc(j.title)}</div>
+                    <div class="pub-title">${esc(j.title)}${renderStatusBadge(j.status)}</div>
                     <div class="pub-venue">${esc(j.venue)}</div>
                   </div>
                 </li>
@@ -1460,32 +1670,15 @@
         ` : ""}
 
         ${cList.length > 0 ? `
-          <div id="pub-conference" class="${activePubFilter !== "all" && activePubFilter !== "conference" ? "pub-hidden" : ""}">
+          <div class="${filteredC.length === 0 ? "pub-hidden" : ""}">
             <div class="pub-subhead">Conference Papers (${cList.length})</div>
             <ol class="pub-list">
               ${cList.map((c, i) => `
-                <li class="pub-entry">
+                <li class="pub-entry ${!filterPaper(c) ? "pub-hidden" : ""}">
                   <span class="pub-num">${String(i + 1).padStart(2, "0")}</span>
                   <div>
-                    <div class="pub-title">${esc(c.title)}</div>
+                    <div class="pub-title">${esc(c.title)}${renderStatusBadge(c.status)}</div>
                     <div class="pub-venue">${esc(c.venue)}</div>
-                  </div>
-                </li>
-              `).join("")}
-            </ol>
-          </div>
-        ` : ""}
-
-        ${uList.length > 0 ? `
-          <div id="pub-underReview" class="${activePubFilter !== "all" && activePubFilter !== "underReview" ? "pub-hidden" : ""}">
-            <div class="pub-subhead">Papers Under Review (${uList.length})</div>
-            <ol class="pub-list">
-              ${uList.map((u, i) => `
-                <li class="pub-entry">
-                  <span class="pub-num">${String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <div class="pub-title">${esc(u.title)}<span class="status-pill">Under Review</span></div>
-                    <div class="pub-venue">${esc(u.venue)}</div>
                   </div>
                 </li>
               `).join("")}
@@ -1502,26 +1695,27 @@
       });
     }
 
-    renderPublications();
+    renderCV();
 
-    /* Automatic photo fallback loader */
-    let photoIdx = 0;
-    const photoEl = document.getElementById("profile-photo");
-    photoEl.addEventListener("error", () => {
-      photoIdx++;
-      if (photoIdx < RESUME.photoCandidates.length) {
-        photoEl.src = RESUME.photoCandidates[photoIdx];
-      } else {
-        photoEl.style.display = "none";
-        document.getElementById("portrait-box").textContent = initials;
-      }
-    });
-
-    /* ================= ADMIN LOGIN & PUBLICATIONS MANAGER ================= */
+    /* ================= ADMIN PANEL ENGINE ================= */
     const modalBackdrop = document.getElementById("admin-modal");
     const modalTitle = document.getElementById("modal-title");
+    const adminTabsEl = document.getElementById("admin-tabs");
     const modalBody = document.getElementById("modal-body");
+    const modalFoot = document.getElementById("modal-foot");
     const adminTrigger = document.getElementById("admin-trigger");
+
+    const TABS = [
+      { id: "papers", label: "Papers" },
+      { id: "conferences", label: "Conference" },
+      { id: "books", label: "Books" },
+      { id: "patents", label: "Patents" },
+      { id: "lectures", label: "Lectures" },
+      { id: "achievements", label: "Achievements" },
+      { id: "expedu", label: "Exp & Edu" },
+      { id: "sidebar", label: "Softwares & Refs" },
+      { id: "profile", label: "Profile & Date" }
+    ];
 
     function isLoggedIn() {
       return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
@@ -1529,13 +1723,19 @@
 
     function updateLockIcon() {
       adminTrigger.classList.toggle("unlocked", isLoggedIn());
-      adminTrigger.title = isLoggedIn() ? "Manage Publications (Logged In)" : "Admin Login";
+      adminTrigger.title = isLoggedIn() ? "Edit CV (Logged In)" : "Edit CV (Admin Login)";
+    }
+
+    function saveDraft(msg) {
+      localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(cvData));
+      renderCV();
+      footerStatus = { type: "ok", msg: msg || "Saved locally. Click 'Publish Live' to update online." };
     }
 
     function openAdminModal() {
       modalBackdrop.classList.add("open");
       if (isLoggedIn()) {
-        renderAdminDashboard();
+        renderAdminShell();
       } else {
         renderLoginView();
       }
@@ -1543,7 +1743,8 @@
 
     function closeAdminModal() {
       modalBackdrop.classList.remove("open");
-      editingTarget = null;
+      editCtx = null;
+      confirmDelKey = null;
     }
 
     adminTrigger.addEventListener("click", openAdminModal);
@@ -1553,7 +1754,9 @@
     });
 
     function renderLoginView() {
-      modalTitle.textContent = "Admin Login — Publications Manager";
+      modalTitle.textContent = "Admin Login — CV Editor";
+      adminTabsEl.style.display = "none";
+      modalFoot.style.display = "none";
       modalBody.innerHTML = `
         <form id="login-form" class="form-card">
           <div class="field">
@@ -1573,8 +1776,9 @@
         e.preventDefault();
         if (input.value === ADMIN_PASSWORD) {
           sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+          footerStatus = null;
           updateLockIcon();
-          renderAdminDashboard();
+          renderAdminShell();
         } else {
           const st = document.getElementById("login-status");
           st.className = "status-msg err";
@@ -1584,205 +1788,1041 @@
       });
     }
 
-    function persistLocal() {
-      localStorage.setItem(LOCAL_PUBS_KEY, JSON.stringify(publicationsState));
-      renderPublications();
-    }
-
-    function showDashStatus(type, msg) {
-      const el = document.getElementById("dash-status");
-      if (!el) return;
-      el.className = `status-msg ${type}`;
-      el.textContent = msg;
-    }
-
-    function renderAdminDashboard(statusType, statusMsg) {
-      modalTitle.textContent = "Manage Publications";
-      const savedToken = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
-
-      const categories = [
-        { key: "underReview", label: "Under Review" },
-        { key: "journal", label: "Journal" },
-        { key: "conference", label: "Conference" }
-      ];
-
-      let editCat = "underReview";
-      let editTitle = "";
-      let editVenue = "";
-      if (editingTarget) {
-        const item = publicationsState[editingTarget.cat][editingTarget.index];
-        if (item) {
-          editCat = editingTarget.cat;
-          editTitle = item.title;
-          editVenue = item.venue;
-        }
-      }
-
-      const listHtml = categories.map(cat => {
-        const items = publicationsState[cat.key] || [];
-        return items.map((item, idx) => `
-          <div class="admin-item">
-            <div class="admin-item-info">
-              <div class="admin-item-cat">${cat.label} • #${idx + 1}</div>
-              <div class="admin-item-title">${esc(item.title)}</div>
-              <div class="admin-item-venue">${esc(item.venue)}</div>
-            </div>
-            <div class="admin-item-btns">
-              ${idx > 0 ? `<button type="button" class="btn btn-soft btn-mini" data-act="up" data-cat="${cat.key}" data-idx="${idx}" title="Move Up">↑</button>` : ""}
-              ${idx < items.length - 1 ? `<button type="button" class="btn btn-soft btn-mini" data-act="down" data-cat="${cat.key}" data-idx="${idx}" title="Move Down">↓</button>` : ""}
-              <button type="button" class="btn btn-dark btn-mini" data-act="edit" data-cat="${cat.key}" data-idx="${idx}">Edit</button>
-              <button type="button" class="btn btn-danger" data-act="del" data-cat="${cat.key}" data-idx="${idx}">Delete</button>
-            </div>
-          </div>
-        `).join("");
-      }).join("");
-
-      modalBody.innerHTML = `
-        <div id="dash-status" class="status-msg"></div>
-
-        <form id="pub-form" class="form-card">
-          <div class="form-title">${editingTarget ? "Edit Publication" : "Add New Paper (Under Review / Journal / Conference)"}</div>
-          <div class="field">
-            <label for="pub-cat">Category</label>
-            <select id="pub-cat">
-              <option value="underReview" ${editCat === "underReview" ? "selected" : ""}>Under Review</option>
-              <option value="journal" ${editCat === "journal" ? "selected" : ""}>Journal Paper</option>
-              <option value="conference" ${editCat === "conference" ? "selected" : ""}>Conference Paper</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="pub-title">Paper Title</label>
-            <input type="text" id="pub-title" value="${esc(editTitle)}" placeholder="e.g., Physics-Informed Digital Twin for Bearing RUL Prediction" required />
-          </div>
-          <div class="field">
-            <label for="pub-venue">Journal / Conference / Authors / Date / Status Details</label>
-            <textarea id="pub-venue" placeholder="e.g., Dingane, S. S. • Submitted to IOP Engineering Research Express • Dec 2026" required>${esc(editVenue)}</textarea>
-          </div>
-          <div class="form-row">
-            <button type="submit" class="btn btn-primary">${editingTarget ? "Update Paper" : "Add Paper"}</button>
-            ${editingTarget ? `<button type="button" class="btn btn-soft" id="cancel-edit-btn">Cancel Edit</button>` : ""}
-          </div>
-        </form>
-
-        <div>
-          <div class="form-title">Current Publications (${(publicationsState.journal.length + publicationsState.conference.length + publicationsState.underReview.length)})</div>
-          <div class="admin-list">${listHtml || '<div class="help-note">No publications added yet.</div>'}</div>
+    /* Helper for item action buttons with explicit 2-step delete confirmation */
+    function renderItemActions(section, idx, len) {
+      const delKey = `${section}:${idx}`;
+      const isConfirming = confirmDelKey === delKey;
+      return `
+        <div class="admin-item-btns">
+          ${idx > 0 ? `<button type="button" class="btn btn-soft btn-mini" data-act="up" data-sec="${section}" data-idx="${idx}" title="Move Up">↑</button>` : ""}
+          ${idx < len - 1 ? `<button type="button" class="btn btn-soft btn-mini" data-act="down" data-sec="${section}" data-idx="${idx}" title="Move Down">↓</button>` : ""}
+          <button type="button" class="btn btn-dark btn-mini" data-act="edit" data-sec="${section}" data-idx="${idx}">Edit</button>
+          ${isConfirming ? `
+            <button type="button" class="btn btn-danger-solid" data-act="confirm-del" data-sec="${section}" data-idx="${idx}">Confirm</button>
+            <button type="button" class="btn btn-soft btn-mini" data-act="cancel-del">Cancel</button>
+          ` : `
+            <button type="button" class="btn btn-danger" data-act="ask-del" data-sec="${section}" data-idx="${idx}">Delete</button>
+          `}
         </div>
+      `;
+    }
 
-        <div class="form-card">
-          <div class="form-title">Publish Live to GitHub (Makes Changes Visible to Everyone)</div>
-          <div class="field">
-            <label for="gh-token">GitHub Personal Access Token (Saved only on this device)</label>
-            <input type="password" id="gh-token" value="${esc(savedToken)}" placeholder="github_pat_... (Fine-grained token with Contents: Read & Write on cv repo)" />
+    function getListBySection(sec) {
+      switch (sec) {
+        case "journal": return cvData.publications.journal;
+        case "conference": return cvData.publications.conference;
+        case "books": return cvData.books;
+        case "patents": return cvData.patents;
+        case "facLectures": return cvData.invitedLectures;
+        case "stuLectures": return cvData.invitedLecturesStudents;
+        case "achievements": return cvData.achievements;
+        case "education": return cvData.education;
+        case "softwares": return cvData.softwares;
+        case "interpersonal": return cvData.interpersonal;
+        case "languages": return cvData.languages;
+        case "references": return cvData.references;
+        default: return null;
+      }
+    }
+
+    function renderAdminShell() {
+      modalTitle.textContent = "CV Editor — All Sections";
+      adminTabsEl.style.display = "flex";
+      modalFoot.style.display = "flex";
+
+      adminTabsEl.innerHTML = TABS.map(t => `
+        <button type="button" class="admin-tab ${activeAdminTab === t.id ? "active" : ""}" data-tab="${t.id}">${t.label}</button>
+      `).join("");
+
+      adminTabsEl.querySelectorAll(".admin-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeAdminTab = btn.dataset.tab;
+          editCtx = null;
+          confirmDelKey = null;
+          renderAdminShell();
+        });
+      });
+
+      renderAdminTabContent();
+      renderAdminFooter();
+    }
+
+    function renderAdminFooter() {
+      const savedToken = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+      const hasDraft = !!localStorage.getItem(LOCAL_DATA_KEY);
+
+      modalFoot.innerHTML = `
+        ${footerStatus ? `<div class="status-msg ${footerStatus.type}" style="display:block;">${esc(footerStatus.msg)}</div>` : ""}
+        <div class="token-drawer ${tokenDrawerOpen ? "open" : ""}" id="token-drawer">
+          <div class="field" style="margin-bottom:6px;">
+            <label for="gh-token-input">GitHub Fine-Grained Token (Saved only on this device)</label>
+            <input type="password" id="gh-token-input" value="${esc(savedToken)}" placeholder="github_pat_... (Contents: Read & Write on cv repo)" />
           </div>
-          <div class="form-row">
+          <div class="help-note">Saved locally in this browser only — never pushed to GitHub.</div>
+        </div>
+        <div class="foot-row">
+          <div class="foot-group">
             <button type="button" class="btn btn-primary" id="publish-live-btn">Publish Live to GitHub</button>
-            <button type="button" class="btn btn-soft" id="reset-live-btn">Reset to Live File</button>
-            <button type="button" class="btn btn-soft" id="logout-btn" style="margin-left:auto;">Logout</button>
+            <button type="button" class="btn btn-soft" id="toggle-token-btn">${savedToken ? "Token ✓" : "Set Token"}</button>
+            ${hasDraft ? `<button type="button" class="btn btn-soft" id="reset-live-btn">Reset Draft</button>` : ""}
           </div>
-          <p class="help-note">
-            Changes you add above appear immediately on this device for preview/PDF printing. Click <strong>Publish Live to GitHub</strong> to commit them directly to your public CV (~30–60 sec to update online).
-          </p>
+          <button type="button" class="btn btn-soft" id="logout-btn">Logout</button>
         </div>
       `;
 
-      if (statusType && statusMsg) showDashStatus(statusType, statusMsg);
-
-      document.getElementById("pub-form").addEventListener("submit", e => {
-        e.preventDefault();
-        const cat = document.getElementById("pub-cat").value;
-        const title = document.getElementById("pub-title").value.trim();
-        const venue = document.getElementById("pub-venue").value.trim();
-        if (!title || !venue) return;
-
-        if (editingTarget) {
-          if (editingTarget.cat === cat) {
-            publicationsState[cat][editingTarget.index] = { title, venue };
-          } else {
-            publicationsState[editingTarget.cat].splice(editingTarget.index, 1);
-            publicationsState[cat].unshift({ title, venue });
-          }
-          editingTarget = null;
-          persistLocal();
-          renderAdminDashboard("ok", "Paper updated locally. Click 'Publish Live to GitHub' to make it public.");
-        } else {
-          publicationsState[cat].unshift({ title, venue });
-          persistLocal();
-          renderAdminDashboard("ok", "Paper added locally. Click 'Publish Live to GitHub' to make it public.");
+      document.getElementById("toggle-token-btn").addEventListener("click", () => {
+        tokenDrawerOpen = !tokenDrawerOpen;
+        renderAdminFooter();
+        if (tokenDrawerOpen) {
+          const inp = document.getElementById("gh-token-input");
+          if (inp) inp.focus();
         }
       });
 
-      const cancelBtn = document.getElementById("cancel-edit-btn");
-      if (cancelBtn) {
-        cancelBtn.addEventListener("click", () => {
-          editingTarget = null;
-          renderAdminDashboard();
+      const tokInp = document.getElementById("gh-token-input");
+      if (tokInp) {
+        tokInp.addEventListener("change", () => {
+          localStorage.setItem(GITHUB_TOKEN_KEY, tokInp.value.trim());
         });
       }
 
-      modalBody.querySelectorAll("[data-act]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const act = btn.dataset.act;
-          const cat = btn.dataset.cat;
-          const idx = Number(btn.dataset.idx);
-          const list = publicationsState[cat];
-
-          if (act === "edit") {
-            editingTarget = { cat, index: idx };
-            renderAdminDashboard();
-          } else if (act === "del") {
-            if (confirm("Delete this publication?")) {
-              list.splice(idx, 1);
-              if (editingTarget && editingTarget.cat === cat && editingTarget.index === idx) editingTarget = null;
-              persistLocal();
-              renderAdminDashboard("info", "Paper removed locally. Click 'Publish Live to GitHub' to update online.");
-            }
-          } else if (act === "up" && idx > 0) {
-            [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
-            persistLocal();
-            renderAdminDashboard();
-          } else if (act === "down" && idx < list.length - 1) {
-            [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
-            persistLocal();
-            renderAdminDashboard();
-          }
-        });
-      });
-
       document.getElementById("publish-live-btn").addEventListener("click", publishLiveToGitHub);
 
-      document.getElementById("reset-live-btn").addEventListener("click", () => {
-        if (confirm("Discard unsaved local drafts and reload the live publications from this file?")) {
-          localStorage.removeItem(LOCAL_PUBS_KEY);
-          publicationsState = JSON.parse(JSON.stringify(DEFAULT_PUBLICATIONS));
-          editingTarget = null;
-          renderPublications();
-          renderAdminDashboard("info", "Reset to the live file's publications.");
-        }
-      });
+      const resetBtn = document.getElementById("reset-live-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (confirm("Discard unpublished local drafts and reload the live CV file?")) {
+            localStorage.removeItem(LOCAL_DATA_KEY);
+            cvData = deepClone(DEFAULT_RESUME);
+            editCtx = null;
+            confirmDelKey = null;
+            renderCV();
+            footerStatus = { type: "info", msg: "Reset to the live file's data." };
+            renderAdminShell();
+          }
+        });
+      }
 
       document.getElementById("logout-btn").addEventListener("click", () => {
         sessionStorage.removeItem(AUTH_SESSION_KEY);
-        editingTarget = null;
+        editCtx = null;
+        confirmDelKey = null;
         updateLockIcon();
         closeAdminModal();
       });
     }
 
-    async function publishLiveToGitHub() {
-      const tokenInput = document.getElementById("gh-token");
-      const token = tokenInput.value.trim();
-      if (!token) {
-        showDashStatus("err", "Please paste your GitHub Fine-Grained Token first to publish live.");
-        tokenInput.focus();
+    function bindListActions() {
+      modalBody.querySelectorAll("[data-act]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.act;
+          const sec = btn.dataset.sec;
+          const idx = Number(btn.dataset.idx);
+          const list = getListBySection(sec);
+
+          if (act === "cancel-del") {
+            confirmDelKey = null;
+            renderAdminShell();
+            return;
+          }
+          if (act === "ask-del") {
+            confirmDelKey = `${sec}:${idx}`;
+            renderAdminShell();
+            return;
+          }
+          if (!list) return;
+
+          if (act === "edit") {
+            editCtx = { section: sec, index: idx };
+            confirmDelKey = null;
+            renderAdminShell();
+            modalBody.scrollTop = 0;
+          } else if (act === "confirm-del") {
+            list.splice(idx, 1);
+            if (editCtx && editCtx.section === sec && editCtx.index === idx) editCtx = null;
+            confirmDelKey = null;
+            saveDraft("Item deleted locally. Click 'Publish Live to GitHub' to update online.");
+            renderAdminShell();
+          } else if (act === "up" && idx > 0) {
+            [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+            saveDraft("Order updated locally.");
+            renderAdminShell();
+          } else if (act === "down" && idx < list.length - 1) {
+            [list[idx + 1], list[idx]] = [list[idx], list[idx + 1]];
+            saveDraft("Order updated locally.");
+            renderAdminShell();
+          }
+        });
+      });
+
+      modalBody.querySelectorAll(".cancel-edit-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          editCtx = null;
+          renderAdminShell();
+        });
+      });
+    }
+
+    function renderAdminTabContent() {
+      /* 1. JOURNAL PAPERS (Published / Under Review / Submitted) */
+      if (activeAdminTab === "papers") {
+        const list = cvData.publications.journal;
+        const editing = editCtx && editCtx.section === "journal" ? list[editCtx.index] : null;
+        const stVal = editing ? (editing.status || "Published") : "Under Review";
+
+        modalBody.innerHTML = `
+          <form id="journal-form" class="form-card">
+            <div class="form-title">${editing ? "Edit Journal Paper" : "Add Journal Paper"}</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Paper Status</label>
+                <select id="j-status">
+                  <option value="Submitted" ${stVal === "Submitted" ? "selected" : ""}>Submitted</option>
+                  <option value="Under Review" ${stVal === "Under Review" ? "selected" : ""}>Under Review</option>
+                  <option value="Published" ${stVal === "Published" ? "selected" : ""}>Published</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Paper Title</label>
+                <input type="text" id="j-title" value="${esc(editing ? editing.title : "")}" placeholder="Enter paper title" required />
+              </div>
+            </div>
+            <div class="field">
+              <label>Journal Name, Authors, Date, Vol / ID Details</label>
+              <textarea id="j-venue" placeholder="e.g., Dingane, S. S. • IOP Engineering Research Express • Dec 2026" required>${esc(editing ? editing.venue : "")}</textarea>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editing ? "Update Paper" : "Add Paper"}</button>
+              ${editing ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Journal Papers (${list.length})</div>
+            <div class="admin-list">
+              ${list.map((p, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-cat">#${i + 1} • ${esc(p.status || "Published")}</div>
+                    <div class="admin-item-title">${esc(p.title)}</div>
+                    <div class="admin-item-venue">${esc(p.venue)}</div>
+                  </div>
+                  ${renderItemActions("journal", i, list.length)}
+                </div>
+              `).join("") || `<div class="help-note">No journal papers yet.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("journal-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = {
+            title: document.getElementById("j-title").value.trim(),
+            venue: document.getElementById("j-venue").value.trim(),
+            status: document.getElementById("j-status").value
+          };
+          if (editing) {
+            list[editCtx.index] = item;
+            editCtx = null;
+            saveDraft("Journal paper updated locally.");
+          } else {
+            list.unshift(item);
+            saveDraft("Journal paper added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
         return;
       }
+
+      /* 2. CONFERENCE PAPERS */
+      if (activeAdminTab === "conferences") {
+        const list = cvData.publications.conference;
+        const editing = editCtx && editCtx.section === "conference" ? list[editCtx.index] : null;
+        const stVal = editing ? (editing.status || "Published") : "Published";
+
+        modalBody.innerHTML = `
+          <form id="conf-form" class="form-card">
+            <div class="form-title">${editing ? "Edit Conference Paper" : "Add Conference Paper"}</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Paper Status</label>
+                <select id="c-status">
+                  <option value="Submitted" ${stVal === "Submitted" ? "selected" : ""}>Submitted</option>
+                  <option value="Under Review" ${stVal === "Under Review" ? "selected" : ""}>Under Review</option>
+                  <option value="Published" ${stVal === "Published" ? "selected" : ""}>Published</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Conference Paper Title</label>
+                <input type="text" id="c-title" value="${esc(editing ? editing.title : "")}" placeholder="Enter conference paper title" required />
+              </div>
+            </div>
+            <div class="field">
+              <label>Conference Name, Venue & Year</label>
+              <textarea id="c-venue" placeholder="e.g., International Conference on ..., 2026" required>${esc(editing ? editing.venue : "")}</textarea>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editing ? "Update Conference" : "Add Conference"}</button>
+              ${editing ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Conference Papers (${list.length})</div>
+            <div class="admin-list">
+              ${list.map((p, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-cat">#${i + 1} • ${esc(p.status || "Published")}</div>
+                    <div class="admin-item-title">${esc(p.title)}</div>
+                    <div class="admin-item-venue">${esc(p.venue)}</div>
+                  </div>
+                  ${renderItemActions("conference", i, list.length)}
+                </div>
+              `).join("") || `<div class="help-note">No conference papers yet.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("conf-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = {
+            title: document.getElementById("c-title").value.trim(),
+            venue: document.getElementById("c-venue").value.trim(),
+            status: document.getElementById("c-status").value
+          };
+          if (editing) {
+            list[editCtx.index] = item;
+            editCtx = null;
+            saveDraft("Conference paper updated locally.");
+          } else {
+            list.unshift(item);
+            saveDraft("Conference paper added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 3. BOOKS */
+      if (activeAdminTab === "books") {
+        const list = cvData.books;
+        const editing = editCtx && editCtx.section === "books" ? list[editCtx.index] : null;
+
+        modalBody.innerHTML = `
+          <form id="book-form" class="form-card">
+            <div class="form-title">${editing ? "Edit Book" : "Add Book"}</div>
+            <div class="field">
+              <label>Book Title</label>
+              <input type="text" id="b-title" value="${esc(editing ? editing.title : "")}" placeholder="e.g., Fluid Mechanics and Machinery" required />
+            </div>
+            <div class="field">
+              <label>Publisher / Edition Details</label>
+              <textarea id="b-meta" placeholder="e.g., Published as Hard Copy • Amazon Kindle & Google Play Books" required>${esc(editing ? editing.meta : "")}</textarea>
+            </div>
+            <div class="field">
+              <label>Buy Button Link (Optional)</label>
+              <input type="url" id="b-url" value="${esc(editing ? editing.buyUrl : "")}" placeholder="https://store.pothi.com/..." />
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editing ? "Update Book" : "Add Book"}</button>
+              ${editing ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Books (${list.length})</div>
+            <div class="admin-list">
+              ${list.map((b, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-title">${esc(b.title)}</div>
+                    <div class="admin-item-venue">${esc(b.meta)}${b.buyUrl ? ` • ${esc(b.buyUrl)}` : ""}</div>
+                  </div>
+                  ${renderItemActions("books", i, list.length)}
+                </div>
+              `).join("") || `<div class="help-note">No books added yet.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("book-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = {
+            title: document.getElementById("b-title").value.trim(),
+            meta: document.getElementById("b-meta").value.trim(),
+            buyUrl: document.getElementById("b-url").value.trim()
+          };
+          if (editing) {
+            list[editCtx.index] = item;
+            editCtx = null;
+            saveDraft("Book updated locally.");
+          } else {
+            list.unshift(item);
+            saveDraft("Book added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 4. PATENTS */
+      if (activeAdminTab === "patents") {
+        const list = cvData.patents;
+        const editing = editCtx && editCtx.section === "patents" ? list[editCtx.index] : null;
+
+        modalBody.innerHTML = `
+          <form id="patent-form" class="form-card">
+            <div class="form-title">${editing ? "Edit Patent" : "Add Patent"}</div>
+            <div class="field">
+              <label>Patent Title</label>
+              <input type="text" id="p-title" value="${esc(editing ? editing.title : "")}" placeholder='e.g., Design Patent: "..."' required />
+            </div>
+            <div class="field">
+              <label>Patent Number, Date & Issuing Authority</label>
+              <textarea id="p-meta" placeholder="Journal No., Date, Patent Office..." required>${esc(editing ? editing.meta : "")}</textarea>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editing ? "Update Patent" : "Add Patent"}</button>
+              ${editing ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Patents (${list.length})</div>
+            <div class="admin-list">
+              ${list.map((p, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-title">${esc(p.title)}</div>
+                    <div class="admin-item-venue">${esc(p.meta)}</div>
+                  </div>
+                  ${renderItemActions("patents", i, list.length)}
+                </div>
+              `).join("") || `<div class="help-note">No patents added yet.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("patent-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = {
+            title: document.getElementById("p-title").value.trim(),
+            meta: document.getElementById("p-meta").value.trim()
+          };
+          if (editing) {
+            list[editCtx.index] = item;
+            editCtx = null;
+            saveDraft("Patent updated locally.");
+          } else {
+            list.unshift(item);
+            saveDraft("Patent added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 5. INVITED EXPERT LECTURES (FACULTIES & STUDENTS) */
+      if (activeAdminTab === "lectures") {
+        const facList = cvData.invitedLectures;
+        const stuList = cvData.invitedLecturesStudents;
+        const isEditingFac = editCtx && editCtx.section === "facLectures";
+        const isEditingStu = editCtx && editCtx.section === "stuLectures";
+        const editing = isEditingFac ? facList[editCtx.index] : (isEditingStu ? stuList[editCtx.index] : null);
+        const targetVal = isEditingStu ? "stuLectures" : "facLectures";
+
+        modalBody.innerHTML = `
+          <form id="lec-form" class="form-card">
+            <div class="form-title">${editing ? "Edit Invited Lecture" : "Add Invited Expert Lecture"}</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Audience Section</label>
+                <select id="l-type">
+                  <option value="facLectures" ${targetVal === "facLectures" ? "selected" : ""}>Invited Expert Lectures for Faculties</option>
+                  <option value="stuLectures" ${targetVal === "stuLectures" ? "selected" : ""}>Invited Expert Lectures for Students</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Institute / College Name</label>
+                <input type="text" id="l-inst" value="${esc(editing ? editing.institute : "")}" placeholder="e.g., Dadasaheb Mokashi Polytechnic" required />
+              </div>
+            </div>
+            <div class="field">
+              <label>Session / Lecture Topic</label>
+              <input type="text" id="l-title" value="${esc(editing ? editing.title : "")}" placeholder="e.g., Expert Session on Attainment Analysis for MSBTE" required />
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editing ? "Update Lecture" : "Add Lecture"}</button>
+              ${editing ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Invited Expert Lectures for Faculties (${facList.length})</div>
+            <div class="admin-list">
+              ${facList.map((l, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-cat">Faculties</div>
+                    <div class="admin-item-title">${esc(l.title)}</div>
+                    <div class="admin-item-venue">${esc(l.institute)}</div>
+                  </div>
+                  ${renderItemActions("facLectures", i, facList.length)}
+                </div>
+              `).join("") || `<div class="help-note">No faculty lectures yet.</div>`}
+            </div>
+          </div>
+
+          <div>
+            <div class="form-title">Invited Expert Lectures for Students (${stuList.length})</div>
+            <div class="admin-list">
+              ${stuList.map((l, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-cat">Students</div>
+                    <div class="admin-item-title">${esc(l.title)}</div>
+                    <div class="admin-item-venue">${esc(l.institute)}</div>
+                  </div>
+                  ${renderItemActions("stuLectures", i, stuList.length)}
+                </div>
+              `).join("") || `<div class="help-note">None added yet — this section stays hidden on your CV until you add one.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("lec-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const sec = document.getElementById("l-type").value;
+          const item = {
+            title: document.getElementById("l-title").value.trim(),
+            institute: document.getElementById("l-inst").value.trim()
+          };
+          if (editing) {
+            if (editCtx.section === sec) {
+              getListBySection(sec)[editCtx.index] = item;
+            } else {
+              getListBySection(editCtx.section).splice(editCtx.index, 1);
+              getListBySection(sec).unshift(item);
+            }
+            editCtx = null;
+            saveDraft("Lecture updated locally.");
+          } else {
+            getListBySection(sec).unshift(item);
+            saveDraft("Lecture added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 6. ACHIEVEMENTS */
+      if (activeAdminTab === "achievements") {
+        const list = cvData.achievements;
+        const editing = editCtx && editCtx.section === "achievements" ? list[editCtx.index] : null;
+
+        modalBody.innerHTML = `
+          <form id="ach-form" class="form-card">
+            <div class="form-title">${editing ? "Edit Achievement" : "Add Achievement"}</div>
+            <div class="field">
+              <label>Achievement Title</label>
+              <input type="text" id="a-title" value="${esc(editing ? editing.title : "")}" placeholder="e.g., Best Project Award / Developed Softwares" required />
+            </div>
+            <div class="field">
+              <label>Details / Organization / Year</label>
+              <textarea id="a-meta" placeholder="Description or event details..." required>${esc(editing ? editing.meta : "")}</textarea>
+            </div>
+            <div class="field">
+              <label>Tags / Software Pills (Optional, comma-separated)</label>
+              <input type="text" id="a-pills" value="${esc(editing && editing.pills ? editing.pills.join(", ") : "")}" placeholder="e.g., Attainment Engine, Academic Manager, Virtual Labs" />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Button URL (Optional)</label>
+                <input type="url" id="a-url" value="${esc(editing ? (editing.actionUrl || "") : "")}" placeholder="https://engineeringscoops.in" />
+              </div>
+              <div class="field">
+                <label>Button Label (Optional)</label>
+                <input type="text" id="a-label" value="${esc(editing ? (editing.actionLabel || "") : "")}" placeholder="e.g., Visit" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label class="check-inline">
+                <input type="checkbox" id="a-hl" ${editing && editing.highlight ? "checked" : ""} />
+                Highlight card with orange border
+              </label>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editing ? "Update Achievement" : "Add Achievement"}</button>
+              ${editing ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Achievements (${list.length})</div>
+            <div class="admin-list">
+              ${list.map((a, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-title">${esc(a.title)}</div>
+                    <div class="admin-item-venue">${esc(a.meta)}${a.pills && a.pills.length ? ` • [${esc(a.pills.join(", "))}]` : ""}</div>
+                  </div>
+                  ${renderItemActions("achievements", i, list.length)}
+                </div>
+              `).join("") || `<div class="help-note">No achievements yet.</div>`}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("ach-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const pillsRaw = document.getElementById("a-pills").value.trim();
+          const item = {
+            highlight: document.getElementById("a-hl").checked,
+            title: document.getElementById("a-title").value.trim(),
+            meta: document.getElementById("a-meta").value.trim(),
+            pills: pillsRaw ? pillsRaw.split(",").map(s => s.trim()).filter(Boolean) : [],
+            actionUrl: document.getElementById("a-url").value.trim(),
+            actionLabel: document.getElementById("a-label").value.trim() || (document.getElementById("a-url").value.trim() ? "Visit" : "")
+          };
+          if (editing) {
+            list[editCtx.index] = item;
+            editCtx = null;
+            saveDraft("Achievement updated locally.");
+          } else {
+            list.unshift(item);
+            saveDraft("Achievement added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 7. EXPERIENCE & EDUCATION */
+      if (activeAdminTab === "expedu") {
+        const exp = cvData.experience;
+        const eduList = cvData.education;
+        const editingEdu = editCtx && editCtx.section === "education" ? eduList[editCtx.index] : null;
+
+        modalBody.innerHTML = `
+          <form id="exp-form" class="form-card">
+            <div class="form-title">Experience (Main Role)</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Role Title</label>
+                <input type="text" id="ex-role" value="${esc(exp.role)}" required />
+              </div>
+              <div class="field">
+                <label>Period</label>
+                <input type="text" id="ex-period" value="${esc(exp.period)}" required />
+              </div>
+            </div>
+            <div class="field">
+              <label>Organization / Institute</label>
+              <input type="text" id="ex-org" value="${esc(exp.org)}" required />
+            </div>
+            <div class="field">
+              <label>Responsibilities / Roles (One bullet per line — &lt;strong&gt; &amp; &lt;em&gt; supported)</label>
+              <textarea id="ex-points" style="min-height:115px;">${esc((exp.points || []).join("\n"))}</textarea>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">Save Experience</button>
+            </div>
+          </form>
+
+          <form id="edu-form" class="form-card">
+            <div class="form-title">${editingEdu ? "Edit Education Entry" : "Add Education Entry"}</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Degree & Score</label>
+                <input type="text" id="ed-deg" value="${esc(editingEdu ? editingEdu.degree : "")}" placeholder="e.g., M.Tech in Design Engineering — CGPA: 8.31" required />
+              </div>
+              <div class="field">
+                <label>Year / Status</label>
+                <input type="text" id="ed-year" value="${esc(editingEdu ? editingEdu.year : "")}" placeholder="e.g., 2024 or Pursuing" required />
+              </div>
+            </div>
+            <div class="field">
+              <label>Institute / University</label>
+              <input type="text" id="ed-inst" value="${esc(editingEdu ? editingEdu.inst : "")}" required />
+            </div>
+            <div class="field">
+              <label>Details / Research Focus</label>
+              <input type="text" id="ed-det" value="${esc(editingEdu ? editingEdu.details : "")}" />
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">${editingEdu ? "Update Education" : "Add Education"}</button>
+              ${editingEdu ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+            </div>
+          </form>
+
+          <div>
+            <div class="form-title">Education List (${eduList.length})</div>
+            <div class="admin-list">
+              ${eduList.map((ed, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-cat">${esc(ed.year)}</div>
+                    <div class="admin-item-title">${esc(ed.degree)}</div>
+                    <div class="admin-item-venue">${esc(ed.inst)}</div>
+                  </div>
+                  ${renderItemActions("education", i, eduList.length)}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        document.getElementById("exp-form").addEventListener("submit", e => {
+          e.preventDefault();
+          cvData.experience = {
+            role: document.getElementById("ex-role").value.trim(),
+            org: document.getElementById("ex-org").value.trim(),
+            period: document.getElementById("ex-period").value.trim(),
+            points: document.getElementById("ex-points").value.split("\n").map(s => s.trim()).filter(Boolean)
+          };
+          saveDraft("Experience updated locally.");
+          renderAdminShell();
+        });
+
+        document.getElementById("edu-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = {
+            degree: document.getElementById("ed-deg").value.trim(),
+            inst: document.getElementById("ed-inst").value.trim(),
+            year: document.getElementById("ed-year").value.trim(),
+            details: document.getElementById("ed-det").value.trim()
+          };
+          if (editingEdu) {
+            eduList[editCtx.index] = item;
+            editCtx = null;
+            saveDraft("Education entry updated locally.");
+          } else {
+            eduList.unshift(item);
+            saveDraft("Education entry added locally.");
+          }
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 8. SOFTWARES, SKILLS, LANGUAGES, HOBBIES & REFERENCES */
+      if (activeAdminTab === "sidebar") {
+        const swList = cvData.softwares;
+        const skList = cvData.interpersonal;
+        const lgList = cvData.languages;
+        const refList = cvData.references;
+
+        const edSw = editCtx && editCtx.section === "softwares" ? swList[editCtx.index] : null;
+        const edSk = editCtx && editCtx.section === "interpersonal" ? skList[editCtx.index] : null;
+        const edLg = editCtx && editCtx.section === "languages" ? lgList[editCtx.index] : null;
+        const edRef = editCtx && editCtx.section === "references" ? refList[editCtx.index] : null;
+
+        modalBody.innerHTML = `
+          <!-- SOFTWARES -->
+          <div class="form-card">
+            <div class="form-title">Softwares (${swList.length})</div>
+            <form id="sw-form" style="margin-bottom:10px;">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Software Name</label>
+                  <input type="text" id="sw-name" value="${esc(edSw ? edSw.name : "")}" placeholder="e.g., SolidWorks" required />
+                </div>
+                <div class="field" style="display:flex; align-items:flex-end; padding-bottom:6px;">
+                  <label class="check-inline">
+                    <input type="checkbox" id="sw-lead" ${edSw && edSw.lead ? "checked" : ""} />
+                    Highlight as Core (Dark tag)
+                  </label>
+                </div>
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn btn-primary">${edSw ? "Update Software" : "Add Software"}</button>
+                ${edSw ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+              </div>
+            </form>
+            <div class="admin-list">
+              ${swList.map((s, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-title">${esc(s.name)} ${s.lead ? '<span class="admin-item-cat">• CORE</span>' : ""}</div>
+                  </div>
+                  ${renderItemActions("softwares", i, swList.length)}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- REFERENCES -->
+          <div class="form-card">
+            <div class="form-title">References (${refList.length})</div>
+            <form id="ref-form" style="margin-bottom:10px;">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Referee Name</label>
+                  <input type="text" id="rf-name" value="${esc(edRef ? edRef.name : "")}" placeholder="Dr. ..." required />
+                </div>
+                <div class="field">
+                  <label>Email</label>
+                  <input type="email" id="rf-email" value="${esc(edRef ? edRef.email : "")}" placeholder="name@institute.edu" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Designation & Institution</label>
+                <input type="text" id="rf-role" value="${esc(edRef ? edRef.role : "")}" required />
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn btn-primary">${edRef ? "Update Reference" : "Add Reference"}</button>
+                ${edRef ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+              </div>
+            </form>
+            <div class="admin-list">
+              ${refList.map((r, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info">
+                    <div class="admin-item-title">${esc(r.name)}</div>
+                    <div class="admin-item-venue">${esc(r.role)} • ${esc(r.email)}</div>
+                  </div>
+                  ${renderItemActions("references", i, refList.length)}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- INTERPERSONAL SKILLS -->
+          <div class="form-card">
+            <div class="form-title">Interpersonal Skills (${skList.length})</div>
+            <form id="sk-form" style="margin-bottom:10px;">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Skill Name</label>
+                  <input type="text" id="sk-name" value="${esc(edSk ? edSk.name : "")}" placeholder="e.g., Mentoring" required />
+                </div>
+                <div class="field">
+                  <label>Rating (0.5 to 5)</label>
+                  <input type="number" id="sk-rat" step="0.5" min="0.5" max="5" value="${edSk ? edSk.rating : 4.5}" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn btn-primary">${edSk ? "Update Skill" : "Add Skill"}</button>
+                ${edSk ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+              </div>
+            </form>
+            <div class="admin-list">
+              ${skList.map((s, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info"><div class="admin-item-title">${esc(s.name)} — ${s.rating} ★</div></div>
+                  ${renderItemActions("interpersonal", i, skList.length)}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- LANGUAGES & HOBBIES -->
+          <div class="form-card">
+            <div class="form-title">Languages (${lgList.length})</div>
+            <form id="lg-form" style="margin-bottom:10px;">
+              <div class="field-grid">
+                <div class="field">
+                  <label>Language</label>
+                  <input type="text" id="lg-name" value="${esc(edLg ? edLg.name : "")}" placeholder="e.g., English" required />
+                </div>
+                <div class="field">
+                  <label>Proficiency (%)</label>
+                  <input type="number" id="lg-pct" min="10" max="100" value="${edLg ? edLg.pct : 90}" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn btn-primary">${edLg ? "Update Language" : "Add Language"}</button>
+                ${edLg ? `<button type="button" class="btn btn-soft cancel-edit-btn">Cancel</button>` : ""}
+              </div>
+            </form>
+            <div class="admin-list" style="margin-bottom:14px;">
+              ${lgList.map((l, i) => `
+                <div class="admin-item">
+                  <div class="admin-item-info"><div class="admin-item-title">${esc(l.name)} — ${l.pct}%</div></div>
+                  ${renderItemActions("languages", i, lgList.length)}
+                </div>
+              `).join("")}
+            </div>
+
+            <form id="hb-form">
+              <div class="field">
+                <label>Hobbies (Comma-separated)</label>
+                <input type="text" id="hb-input" value="${esc((cvData.hobbies || []).join(", "))}" placeholder="Chess, Coding, Teaching, Martial Arts" />
+              </div>
+              <div class="form-row">
+                <button type="submit" class="btn btn-primary">Save Hobbies</button>
+              </div>
+            </form>
+          </div>
+        `;
+
+        document.getElementById("sw-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = { name: document.getElementById("sw-name").value.trim(), lead: document.getElementById("sw-lead").checked };
+          if (edSw) { swList[editCtx.index] = item; editCtx = null; saveDraft("Software updated."); }
+          else { swList.push(item); saveDraft("Software added."); }
+          renderAdminShell();
+        });
+        document.getElementById("ref-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = {
+            name: document.getElementById("rf-name").value.trim(),
+            role: document.getElementById("rf-role").value.trim(),
+            email: document.getElementById("rf-email").value.trim()
+          };
+          if (edRef) { refList[editCtx.index] = item; editCtx = null; saveDraft("Reference updated."); }
+          else { refList.push(item); saveDraft("Reference added."); }
+          renderAdminShell();
+        });
+        document.getElementById("sk-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = { name: document.getElementById("sk-name").value.trim(), rating: parseFloat(document.getElementById("sk-rat").value) || 4.5 };
+          if (edSk) { skList[editCtx.index] = item; editCtx = null; saveDraft("Skill updated."); }
+          else { skList.push(item); saveDraft("Skill added."); }
+          renderAdminShell();
+        });
+        document.getElementById("lg-form").addEventListener("submit", e => {
+          e.preventDefault();
+          const item = { name: document.getElementById("lg-name").value.trim(), pct: parseInt(document.getElementById("lg-pct").value, 10) || 90 };
+          if (edLg) { lgList[editCtx.index] = item; editCtx = null; saveDraft("Language updated."); }
+          else { lgList.push(item); saveDraft("Language added."); }
+          renderAdminShell();
+        });
+        document.getElementById("hb-form").addEventListener("submit", e => {
+          e.preventDefault();
+          cvData.hobbies = document.getElementById("hb-input").value.split(",").map(s => s.trim()).filter(Boolean);
+          saveDraft("Hobbies updated.");
+          renderAdminShell();
+        });
+        bindListActions();
+        return;
+      }
+
+      /* 9. HEADER, PROFILE & DECLARATION DATE */
+      if (activeAdminTab === "profile") {
+        modalBody.innerHTML = `
+          <form id="profile-form" class="form-card">
+            <div class="form-title">Header, Contacts, Profile & Declaration</div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" id="pr-name" value="${esc(cvData.name)}" required />
+              </div>
+              <div class="field">
+                <label>Degrees Line</label>
+                <input type="text" id="pr-deg" value="${esc(cvData.degrees)}" />
+              </div>
+              <div class="field">
+                <label>PhD Badge</label>
+                <input type="text" id="pr-phd" value="${esc(cvData.phdTitle)}" />
+              </div>
+              <div class="field">
+                <label>Role Badge</label>
+                <input type="text" id="pr-role" value="${esc(cvData.roleBadge)}" />
+              </div>
+              <div class="field">
+                <label>Location</label>
+                <input type="text" id="pr-loc" value="${esc(cvData.location)}" />
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <input type="email" id="pr-email" value="${esc(cvData.email)}" />
+              </div>
+              <div class="field">
+                <label>Phone Display</label>
+                <input type="text" id="pr-phone" value="${esc(cvData.phone)}" />
+              </div>
+              <div class="field">
+                <label>WhatsApp Number (Country code + digits, no +)</label>
+                <input type="text" id="pr-wa" value="${esc(cvData.whatsapp || "918329471518")}" />
+              </div>
+              <div class="field">
+                <label>Portfolio / Linktree URL</label>
+                <input type="url" id="pr-link" value="${esc(cvData.linktree)}" />
+              </div>
+              <div class="field">
+                <label>ORCID ID</label>
+                <input type="text" id="pr-orcid" value="${esc(cvData.orcid)}" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Profile Summary</label>
+              <textarea id="pr-bio" style="min-height:80px;">${esc(cvData.profile)}</textarea>
+            </div>
+            <div class="field">
+              <label>Declaration Text</label>
+              <textarea id="pr-decl">${esc(cvData.declaration.text)}</textarea>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label>Declaration Date (Bottom Left)</label>
+                <input type="text" id="pr-date" value="${esc(cvData.declaration.date)}" />
+              </div>
+              <div class="field">
+                <label>Signature Name (Bottom Right)</label>
+                <input type="text" id="pr-sign" value="${esc(cvData.declaration.sign)}" />
+              </div>
+            </div>
+            <div class="form-row">
+              <button type="submit" class="btn btn-primary">Save Profile & Dates</button>
+            </div>
+          </form>
+        `;
+
+        document.getElementById("profile-form").addEventListener("submit", e => {
+          e.preventDefault();
+          cvData.name = document.getElementById("pr-name").value.trim();
+          cvData.degrees = document.getElementById("pr-deg").value.trim();
+          cvData.phdTitle = document.getElementById("pr-phd").value.trim();
+          cvData.roleBadge = document.getElementById("pr-role").value.trim();
+          cvData.location = document.getElementById("pr-loc").value.trim();
+          cvData.email = document.getElementById("pr-email").value.trim();
+          cvData.phone = document.getElementById("pr-phone").value.trim();
+          cvData.whatsapp = document.getElementById("pr-wa").value.trim();
+          cvData.linktree = document.getElementById("pr-link").value.trim();
+          cvData.orcid = document.getElementById("pr-orcid").value.trim();
+          cvData.profile = document.getElementById("pr-bio").value.trim();
+          cvData.declaration = {
+            text: document.getElementById("pr-decl").value.trim(),
+            date: document.getElementById("pr-date").value.trim(),
+            sign: document.getElementById("pr-sign").value.trim()
+          };
+          saveDraft("Profile & declaration updated locally.");
+          renderAdminShell();
+        });
+      }
+    }
+
+    async function publishLiveToGitHub() {
+      const tokenInp = document.getElementById("gh-token-input");
+      const token = (tokenInp ? tokenInp.value.trim() : "") || (localStorage.getItem(GITHUB_TOKEN_KEY) || "").trim();
+
+      if (!token) {
+        tokenDrawerOpen = true;
+        footerStatus = { type: "err", msg: "Paste your GitHub Fine-Grained Token below first to publish live." };
+        renderAdminFooter();
+        const inp = document.getElementById("gh-token-input");
+        if (inp) inp.focus();
+        return;
+      }
+
       localStorage.setItem(GITHUB_TOKEN_KEY, token);
+      footerStatus = { type: "info", msg: "Publishing all CV changes to GitHub..." };
+      renderAdminFooter();
 
       const btn = document.getElementById("publish-live-btn");
-      btn.disabled = true;
-      btn.textContent = "Publishing...";
-      showDashStatus("info", "Connecting to GitHub and updating index.html...");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Publishing...";
+      }
 
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
@@ -1799,20 +2839,20 @@
         const fileData = await getRes.json();
         const currentHtml = base64ToUtf8(fileData.content);
 
-        const startMarker = "/* PUBS_" + "DATA_START */";
-        const endMarker = "/* PUBS_" + "DATA_END */";
+        const startMarker = "/* RESUME_" + "DATA_START */";
+        const endMarker = "/* RESUME_" + "DATA_END */";
         const sIdx = currentHtml.indexOf(startMarker);
         const eIdx = currentHtml.indexOf(endMarker);
         if (sIdx === -1 || eIdx === -1) {
-          throw new Error("Could not locate publications data markers in index.html.");
+          throw new Error("Could not locate RESUME_DATA markers in index.html.");
         }
 
-        const formattedJson = JSON.stringify(publicationsState, null, 2)
+        const formattedJson = JSON.stringify(cvData, null, 2)
           .split("\n")
           .map((line, i) => (i === 0 ? line : "    " + line))
           .join("\n");
 
-        const replacement = `${startMarker}\n    const DEFAULT_PUBLICATIONS = ${formattedJson};\n    ${endMarker}`;
+        const replacement = `${startMarker}\n    const DEFAULT_RESUME = ${formattedJson};\n    ${endMarker}`;
         const updatedHtml = currentHtml.slice(0, sIdx) + replacement + currentHtml.slice(eIdx + endMarker.length);
 
         const putRes = await fetch(apiUrl, {
@@ -1823,7 +2863,7 @@
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            message: "Update publications via CV Admin Panel",
+            message: "Update CV via Admin Editor",
             content: utf8ToBase64(updatedHtml),
             sha: fileData.sha,
             branch: GITHUB_CONFIG.branch
@@ -1835,13 +2875,13 @@
           throw new Error(errData.message || `GitHub commit failed (${putRes.status})`);
         }
 
-        localStorage.removeItem(LOCAL_PUBS_KEY);
-        showDashStatus("ok", "Published live to GitHub! Your public CV will reflect these changes worldwide in ~30–60 seconds.");
+        localStorage.removeItem(LOCAL_DATA_KEY);
+        tokenDrawerOpen = false;
+        footerStatus = { type: "ok", msg: "Published live to GitHub! Your CV will update worldwide in ~30–60 seconds." };
+        renderAdminFooter();
       } catch (err) {
-        showDashStatus("err", `Publish failed: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish Live to GitHub";
+        footerStatus = { type: "err", msg: `Publish failed: ${err.message}` };
+        renderAdminFooter();
       }
     }
 
